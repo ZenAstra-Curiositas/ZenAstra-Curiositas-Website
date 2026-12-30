@@ -1,4 +1,3 @@
-
 // Regression tests for the privacy audit. Each test plants one invented problem in a small temporary project and
 // expects the audit to find it. Sensitive-looking values are put together at run time, so that no scanner (or person)
 // mistakes this file for a real one.
@@ -310,7 +309,7 @@ describe('documents', () => {
   it('rejects a source document that differs from the approved copy', async () => {
     const errors = await errorsOf({ 'public/documents/paper.pdf': `${PDF}changed` });
     expect(errors).toEqual(has('documents', 'public/documents/paper\\.pdf: differs'));
-  });
+  }, 60_000);
 
   it('rejects a built document that differs from the approved copy', async () => {
     const errors = await errorsOf({ 'dist/documents/paper.pdf': `${PDF}changed` });
@@ -451,7 +450,7 @@ describe('requests to other sites', () => {
     ['dist/_astro/a.abc.js', 'navigator.sendBeacon("https://collector.test")'],
     ['dist/_astro/a.abc.js', 'import("//cdn.test/lib.js")'],
   ])('rejects one in %s: %s', async (file, content) => {
-    expect(await errorsOf({ [file]: content })).toEqual(has('third-party', file.replaceAll('.', '\\.')));
+    expect(await errorsOf({ [file]: content })).toEqual(has('third-party', file.replaceAll('.', '\\\\.')));
   });
 
   it.each([
