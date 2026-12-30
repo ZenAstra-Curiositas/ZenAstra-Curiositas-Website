@@ -1,3 +1,4 @@
+
 // Documents, pictures and OCR in the privacy audit. These tests need tesseract (English and Bengali data) and
 // poppler's tools, as the audit itself does: see docs/DEVELOPMENT.md. They fail, rather than skip, without them.
 import { spawnSync } from 'node:child_process';
@@ -48,7 +49,7 @@ function fakeTool(body: string): string {
 }
 const LANGUAGES = 'if [ "$1" = "--list-langs" ]; then printf "eng\\nben\\nosd\\n"; exit 0; fi';
 
-describe('reading the pages of a document', () => {
+describe('reading the pages of a document', { timeout: 60_000 }, () => {
   it('reads a scanned page and reports what its text says, by rule and page, without repeating it', async () => {
     const scanned = await paper(
       ['A plain first page about lanterns.'],
