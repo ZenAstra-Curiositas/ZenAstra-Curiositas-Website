@@ -1,0 +1,20 @@
+---
+import { roles } from '../lib/data.ts';
+import { holdersOf } from '../lib/institution.ts';
+const byTier = (t: string) => roles.roles.filter((r) => r.tier === t);
+const holders = Object.fromEntries(await Promise.all(roles.roles.map(async (r) => [r.slug, await holdersOf(r.slug)])));
+---
+<div class="structure" role="group" aria-label="Organisational structure">
+  {(['office', 'executive', 'members'] as const).map((tier) => (
+    <div class={`structure__tier structure__tier--${tier}`}>
+      {tier === 'office' && <span class="structure__tier-label eyebrow">Executive Board</span>}
+      {byTier(tier).map((r, i) => (
+        <article class="structure__node reveal" style={`--i:${i}`}>
+          <h3 class="structure__title">{r.title}{r.abbreviation && <abbr title={r.title}> ({r.abbreviation})</abbr>}</h3>
+          {holders[r.slug].length > 0 && <p class="structure__holder">{holders[r.slug].join(' · ')}</p>}
+          <p class="structure__text">{r.responsibilities}</p>
+        </article>
+      ))}
+    </div>
+  ))}
+</div>

@@ -1,0 +1,20 @@
+---
+/** Brand-palette generative cover used when an initiative or publication has no cover image.
+    It is decoration, not a fabricated photograph: concentric arcs derived from the title. */
+interface Props { seed: string; class?: string }
+const { seed, class: cls = '' } = Astro.props;
+let h = 2166136261;
+for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+const rnd = (n: number) => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = (h ^ (h >>> 13)) >>> 0; return (h % 1000) / 1000 * n; };
+const cx = 120 + rnd(160), cy = 60 + rnd(130);
+const arcs = Array.from({ length: 7 }, (_, i) => ({ r: 36 + i * 34 + rnd(10), o: 0.55 - i * 0.06, w: i % 3 === 0 ? 1.4 : 0.7 }));
+const dot = { x: cx + 40 + rnd(120), y: cy - 20 + rnd(60), r: 7 + rnd(8) };
+---
+<svg class:list={['cover-art', cls]} viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="400" height="250" fill="#002147" />
+  <g fill="none" stroke="#ffffff">
+    {arcs.map((a) => <circle cx={cx.toFixed(1)} cy={cy.toFixed(1)} r={a.r.toFixed(1)} stroke-width={a.w} opacity={a.o} />)}
+  </g>
+  <circle cx={dot.x.toFixed(1)} cy={dot.y.toFixed(1)} r={dot.r.toFixed(1)} fill="#005b46" />
+  <circle cx={dot.x.toFixed(1)} cy={dot.y.toFixed(1)} r={(dot.r + 6).toFixed(1)} fill="none" stroke="#ffffff" stroke-width="0.7" opacity="0.6" />
+</svg>

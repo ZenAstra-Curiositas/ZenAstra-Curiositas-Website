@@ -1,0 +1,24 @@
+# Global site settings. Edit this file, preview the site, then commit and push.
+name: ZenAstra Curiositas
+shortName: ZAC
+descriptor: An Independent Student-Led International Science Media and Education Initiative.
+# Confirmed by the owner.
+tagline: A Place for Curiosity, Passions, and Dreams Without Boundaries.
+description: ZenAstra Curiositas is an independent, student-led international science media and education initiative dedicated to making scientific knowledge accessible, engaging and meaningful.
+logo: /src/assets/brand/zac-seal.png
+logoAlt: "The ZenAstra Curiositas seal: a laurel wreath around a geometric emblem, inscribed with the name ZenAstra Curiositas and the words Curiosity Excellence and Esteem."
+# The date is planned: the site never says "established" before it, and afterwards only when confirmed below.
+establishment:
+  plannedDate: 2026-12-31
+  # Set to true only once the establishment has actually taken place, then deploy again.
+  confirmed: false
+founder:
+  name: Marzahara Mozumder
+  title: Founder & President
+  # Publication of the founder's name was authorised by the founder on 28 December 2026.
+  showOnDocuments: true
+legalNotice: ZenAstra Curiositas is currently operating as a student-led non-profit initiative. It is not yet legally registered as a non-profit organisation, and it holds no accreditation or official recognition.
+affiliationNotice: ZAC is an independent initiative. It is not affiliated with any university, academic institution, prize foundation or government body.
+seo:
+  titleTemplate: "%s — ZenAstra Curiositas"
+  defaultTitle: "ZenAstra Curiositas — Curiosity Beyond Boundaries"

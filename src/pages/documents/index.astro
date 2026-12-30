@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import DocumentRow from '../../components/DocumentRow.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getDocuments } from '../../lib/content.ts';
+import { groupDocuments } from '../../lib/documents.ts';
+
+const docs = await getDocuments();
+const groups = groupDocuments(docs);
+const intro = 'The official documents of ZenAstra Curiositas, with web editions of the founding texts.';
+const hasFiles = docs.some((d) => d.data.file);
+// Catalogue numbers run on across the groups.
+const numberOf = new Map(groups.flatMap((g) => g.items).map((d, i) => [d.id, i + 1]));
+---
+<Base title="Documents" description={intro}>
+  <PageHero eyebrow="Documents" title="The document library." intro={intro} crumbs={[{ label: 'Documents' }]} />
+
+  <div class="numbered">
+    {groups.length === 0 ? (
+      <section class="section" aria-label="Documents">
+        <div class="container">
+          <EmptyState title="No documents are published yet." text="Official documents appear here once they have been published." />
+        </div>
+      </section>
+    ) : (
+      groups.map((g, gi) => (
+        <section class:list={['section', gi % 2 === 1 && 'section--tint']} aria-labelledby={`docs-${g.id}`}>
+          <div class="container">
+            <SectionHead eyebrow="Library" heading={`${g.title}.`} id={`docs-${g.id}`} />
+            <div class="doc-list">
+              {g.items.map((d) => <DocumentRow item={d} number={numberOf.get(d.id)!} />)}
+            </div>
+          </div>
+        </section>
+      ))
+    )}
+
+    <section class="section section--tint" aria-labelledby="files-title">
+      <div class="container">
+        <SectionHead eyebrow="About these files" heading="Reading the documents." id="files-title" />
+        <div class="ledger">
+          <div class="ledger__row reveal">
+            <h3 class="ledger__title">Original PDFs</h3>
+            <p class="ledger__body">{hasFiles
+              ? 'The PDFs are the documents as supplied. Their pages are images without selectable text, so screen readers and search tools cannot read them.'
+              : 'The original PDF files are not offered for download. The web editions are the versions to read here.'}</p>
+          </div>
+          <div class="ledger__row reveal">
+            <h3 class="ledger__title">Web editions</h3>
+            <p class="ledger__body">The Declaration and Charter are also set out as web pages, which are the accessible editions. Each page says what, if anything, it leaves out.</p>
+          </div>
+          <div class="ledger__row reveal">
+            <h3 class="ledger__title">Proposals</h3>
+            <p class="ledger__body">Internal project proposals are not offered for download. Proposed projects are described, with their true status, on the Initiatives page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Related pages"
+          items={[
+            { title: 'The Founding Declaration', text: 'The founding statement, set out in full.', url: '/declaration/' },
+            { title: 'Organizational Charter', text: 'Structure, membership, standards and governance.', url: '/charter/' },
+            { title: 'Governance', text: 'How ZAC is run today.', url: '/governance/' },
+            { title: 'Initiatives', text: 'Proposed and future projects.', url: '/initiatives/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

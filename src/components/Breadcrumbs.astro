@@ -1,0 +1,13 @@
+---
+import { withBase } from '../lib/url.ts';
+interface Props { items: { label: string; url?: string }[] }
+const { items } = Astro.props;
+const all = [{ label: 'Home', url: '/' }, ...items];
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {all.map((c, i) => (
+      <li>{c.url && i < all.length - 1 ? <a href={withBase(c.url)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+    ))}
+  </ol>
+</nav>

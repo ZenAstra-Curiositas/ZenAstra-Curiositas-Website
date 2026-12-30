@@ -1,0 +1,31 @@
+# Categories for articles and videos, in the order the site lists them. Add or rename categories here.
+articleCategories:
+  - Physics
+  - Quantum Science
+  - Mathematics
+  - Chemistry
+  - Biology
+  - Technology
+  - Scientific Discoveries
+  - Educational Explainers
+  - Editorial
+  - Special Publications
+initiativeCategories:
+  - Scientific Education
+  - Scientific Media
+  - Research and Exploration
+  - Quantum Science
+  - Educational Resources
+  - Community and Collaboration
+  - Special Projects
+  - Scientific Initiative
+videoCategories:
+  - Physics
+  - Quantum Science
+  - Mathematics
+  - Chemistry
+  - Biology
+  - Technology
+  - Scientific Discoveries
+  - Educational Explainers
+  - Special Productions

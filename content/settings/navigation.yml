@@ -1,0 +1,9 @@
+items:
+  - { label: Home, url: / }
+  - { label: About, url: /about/ }
+  - { label: Initiatives, url: /initiatives/ }
+  - { label: Publications, url: /publications/ }
+  - { label: Media, url: /media/ }
+  - { label: Our Team, url: /team/ }
+  - { label: Documents, url: /documents/ }
+  - { label: Contact, url: /contact/ }

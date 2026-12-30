@@ -1,0 +1,13 @@
+---
+import SectionHead from '../SectionHead.astro';
+import DeclarationPreview from '../DeclarationPreview.astro';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'declaration' }> }
+const { section } = Astro.props;
+---
+<section class="section section--tint" aria-labelledby="declaration-title">
+  <div class="container split split--paper">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} intro={section.intro} id="declaration-title" />
+    <DeclarationPreview buttonLabel={section.button?.label} buttonUrl={section.button?.url} />
+  </div>
+</section>

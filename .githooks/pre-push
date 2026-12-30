@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks pushes to the production branch and rescans outgoing commits for secrets / private data.
+exec node "$(git rev-parse --show-toplevel)/scripts/git-guard.mjs" pre-push "$@"

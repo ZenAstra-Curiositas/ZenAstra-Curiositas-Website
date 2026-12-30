@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks commits on the production branch and anything that looks like a secret or private member data.
+exec node "$(git rev-parse --show-toplevel)/scripts/git-guard.mjs" pre-commit

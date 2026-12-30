@@ -1,0 +1,49 @@
+# Dependency updates arrive as pull requests into `development`, never into `main`, and are never merged
+# automatically. Review each one: tests, audit and the release gate must pass first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+      testing:
+        patterns: ['vitest', '@vitest/*', '@playwright/test', '@axe-core/*', 'lighthouse']
+      lint-and-format:
+        patterns:
+          ['eslint', '@eslint/*', 'eslint-plugin-*', 'typescript-eslint', 'globals', 'prettier', 'prettier-plugin-*']
+      fonts:
+        patterns: ['@fontsource/*', '@fontsource-variable/*']
+      minor-and-patch:
+        update-types: ['minor', 'patch']
+    ignore:
+      # Playwright must match the browser build preinstalled in Claude's cloud workspace (1.63.x); bump it by hand,
+      # together with that environment, rather than through an automatic pull request.
+      - dependency-name: '@playwright/test'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:30'
+      timezone: Europe/London
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns: ['*']

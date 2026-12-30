@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Button from '../components/Button.astro';
+import StructureDiagram from '../components/StructureDiagram.astro';
+import TeamCard from '../components/TeamCard.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { governance, contact } from '../lib/data.ts';
+import { getTeam } from '../lib/content.ts';
+
+// Only profiles that have passed the privacy gate (published + consent + verified name + verified position) are ever returned.
+const team = await getTeam();
+const groups = [
+  { id: 'founder', title: 'Founder' },
+  { id: 'executive', title: 'Executive Board' },
+  { id: 'general', title: 'Members' },
+]
+  .map((g) => ({ ...g, items: team.filter((m) => m.data.group === g.id) }))
+  .filter((g) => g.items.length > 0);
+
+const description =
+  'The structure of ZenAstra Curiositas as set out in its Organizational Charter: the President, the Executive Board and the general members. Members are named only once each has confirmed consent.';
+---
+<Base
+  title="Our team"
+  description={description}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Our team', description }}
+>
+  <PageHero
+    eyebrow="Our team"
+    title="The people and structure of ZAC."
+    intro="ZenAstra Curiositas is led by students. This page sets out how the initiative is organised and who is responsible for what, as defined in its Organizational Charter."
+    crumbs={[{ label: 'Our team' }]}
+  />
+
+  <div class="numbered">
+    <section class="section" aria-labelledby="structure-title">
+      <div class="container">
+        <SectionHead eyebrow="Structure" heading="How ZAC is organised." intro={governance.registration} id="structure-title" />
+        <StructureDiagram />
+        <p class="section-cta btn-row reveal">
+          <Button href="/governance/" variant="ghost">Governance</Button>
+          <Button href="/charter/" variant="ghost">Organizational Charter</Button>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="members-title">
+      <div class="container">
+        <SectionHead
+          eyebrow="Members"
+          heading="Introducing our members."
+          intro="ZAC is student-led, and its members’ privacy comes first. A member is introduced here only after they have confirmed their consent and their details have been checked."
+          id="members-title"
+        />
+
+        {team.length === 0 ? (
+          <div class="roster-note reveal">
+            <h3 class="roster-note__title">No member profiles are published yet.</h3>
+            <p class="roster-note__text">
+              Profiles will appear on this page as each member’s consent is confirmed. Until then, the structure above shows the
+              roles defined in the Charter; it does not say who holds them.
+            </p>
+            <p class="roster-note__label">A profile is published only when</p>
+            <ol class="roster-note__checks">
+              <li>the member has confirmed that they consent to being named;</li>
+              <li>the spelling of their name has been verified;</li>
+              <li>their position has been verified; and</li>
+              <li>the profile has been approved for publication.</li>
+            </ol>
+          </div>
+        ) : (
+          groups.map((g) => (
+            <div class="roster-group">
+              <h3 class="roster-group__title">{g.title}</h3>
+              <div class="card-grid">
+                {g.items.map((m, i) => <TeamCard item={m} delay={i} />)}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="membership-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Membership" heading="Who can take part." intro={`As set out in the ${governance.membership.source}.`} id="membership-title" />
+          <Button href="/contact/" variant="ghost" class="reveal">{contact.formEndpoint ? 'Ask about membership' : 'Contact information'}</Button>
+        </div>
+        <ol class="objectives split__body" aria-label="Membership">
+          {governance.membership.points.map((p, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              <span class="objectives__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Where roles are defined." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Continue reading"
+          items={[
+            { title: 'Organizational Charter', text: 'Article IV defines the President, the Executive Board and the general members.', url: '/charter/' },
+            { title: 'Governance', text: 'How ZAC is governed until it is legally registered.', url: '/governance/' },
+            { title: 'Contact', text: 'Questions about the team or about taking part.', url: '/contact/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

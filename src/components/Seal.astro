@@ -1,0 +1,31 @@
+---
+/** The official ZAC seal. Rendered as supplied: never recoloured, cropped, filtered or restyled. */
+import { Image } from 'astro:assets';
+import { site } from '../lib/data.ts';
+import { resolveImage } from '../lib/images.ts';
+
+interface Props {
+  size?: number;
+  alt?: string; // empty string = decorative
+  class?: string;
+  eager?: boolean;
+}
+const { size = 48, alt = '', class: cls = '', eager = false } = Astro.props;
+const logo = resolveImage(site.logo);
+---
+{logo?.kind === 'asset' && (
+  <Image
+    src={logo.meta}
+    alt={alt}
+    width={size}
+    height={size}
+    densities={[1, 2, 3]}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+    class:list={['seal', cls]}
+  />
+)}
+{logo?.kind === 'url' && (
+  <img src={logo.src} alt={alt} width={size} height={size} class:list={['seal', cls]} loading={eager ? 'eager' : 'lazy'} />
+)}

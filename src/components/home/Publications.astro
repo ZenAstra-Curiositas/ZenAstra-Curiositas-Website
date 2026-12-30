@@ -1,0 +1,21 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Button from '../Button.astro';
+import ArticleCard from '../ArticleCard.astro';
+import EmptyState from '../EmptyState.astro';
+import { getArticles } from '../../lib/content.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'publications' }> }
+const { section } = Astro.props;
+const all = await getArticles();
+const items = (all.some((a) => a.data.featured) ? all.filter((a) => a.data.featured) : all).slice(0, section.limit);
+---
+<section class="section section--tint" aria-labelledby="publications-title">
+  <div class="container">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} intro={section.intro} id="publications-title" />
+    {items.length > 0
+      ? <div class="card-grid">{items.map((it, i) => <ArticleCard item={it} delay={i} />)}</div>
+      : <EmptyState title={section.emptyTitle || 'No publications yet'} text={section.emptyText} />}
+    {section.button && <p class="section-cta reveal"><Button href={section.button.url} variant="ghost">{section.button.label}</Button></p>}
+  </div>
+</section>

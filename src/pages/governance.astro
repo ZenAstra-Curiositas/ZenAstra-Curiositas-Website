@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Prose from '../components/Prose.astro';
+import Button from '../components/Button.astro';
+import StructureDiagram from '../components/StructureDiagram.astro';
+import CharterClause from '../components/CharterClause.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { governance, principles, roles, standards, charter } from '../lib/data.ts';
+import { getInstitution } from '../lib/institution.ts';
+import { withBase } from '../lib/url.ts';
+
+const inst = await getInstitution();
+const glance = [
+  { label: 'Character', value: 'Independent and student-led' },
+  { label: 'Legal status', value: 'Not yet legally registered' },
+  { label: 'Governing document', value: `Organizational Charter, revision ${charter.revision}` },
+  { label: 'Establishment', value: inst.establishment.short },
+];
+const chosen = governance.principleNumerals.map((n) => {
+  const p = principles.items.find((item) => item.numeral === n);
+  if (!p) throw new Error(`Founding principle "${n}" does not exist`);
+  return p;
+});
+const editorialRoles = governance.editorial.roles.map((slug) => {
+  const r = roles.roles.find((item) => item.slug === slug);
+  if (!r) throw new Error(`Role "${slug}" does not exist`);
+  return r;
+});
+---
+<Base title={governance.seo.title} description={governance.seo.description}>
+  <PageHero eyebrow="About ZAC" title="Governance." intro={governance.intro} crumbs={[{ label: 'About', url: '/about/' }, { label: 'Governance' }]}>
+    <Button href="/charter/" variant="primary">Read the Charter</Button>
+    <Button href="/documents/" variant="ghost">Documents</Button>
+  </PageHero>
+
+  <div class="numbered">
+    <section class="section" aria-labelledby="nature-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="The organisation" heading="An independent initiative, led by students." id="nature-title" />
+          <dl class="glance reveal">
+            {glance.map((f) => (
+              <div class="glance__row">
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="split__body reveal">
+          <Prose text={governance.nature} class="prose--lead" />
+          <Prose text={governance.registration} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="status-title">
+      <div class="container">
+        <SectionHead eyebrow="Today and later" heading="What is in place, and what comes later." id="status-title" />
+        <div class="columns">
+          <div class="reveal">
+            <h3 class="subhead">In place now</h3>
+            <ul class="ruled">
+              {governance.inPlace.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="reveal">
+            <h3 class="subhead">Planned or conditional</h3>
+            <ul class="ruled">
+              <li>{inst.establishment.label}.</li>
+              {governance.later.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="principles-title">
+      <div class="container">
+        <SectionHead eyebrow="Principles" heading="What governance answers to." id="principles-title" />
+        <div class="ledger">
+          {chosen.map((p) => (
+            <div class="ledger__row reveal">
+              <h3 class="ledger__title">{p.title}</h3>
+              <div class="ledger__body"><p>{p.description}</p></div>
+            </div>
+          ))}
+        </div>
+        <figure class="quoted reveal">
+          <blockquote class="statement"><p>{governance.commitment.quote}</p></blockquote>
+          <figcaption class="source-note">
+            <a href={withBase('/declaration/#commitment')}>{governance.commitment.source}</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="structure-title">
+      <div class="container">
+        <SectionHead eyebrow="Structure" heading="Offices and responsibilities." intro="The offices set out in Article IV of the Charter, in its own words." id="structure-title" />
+        <StructureDiagram />
+        <div class="aside-note reveal">
+          <h3 class="subhead">The office of the Founder &amp; President</h3>
+          <Prose text={governance.officeNote} />
+          <p class="clause__ref"><a href={withBase('/charter/#article-iv')}>Charter, Article IV</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decisions-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Decisions" heading="How decisions are made." id="decisions-title" />
+          <p class="section-intro reveal">{governance.decisions.lead}</p>
+          <p class="source-note reveal">{governance.decisions.note}</p>
+        </div>
+        <div class="split__body clauses">
+          {governance.decisions.sections.map((id) => <CharterClause id={id} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="editorial-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Editorial and scientific responsibility" heading="Accuracy comes first." id="editorial-title" />
+          <p class="section-intro reveal">{governance.editorial.lead}</p>
+          <dl class="facts reveal">
+            {editorialRoles.map((r) => (
+              <div class="facts__row">
+                <dt>{r.title}</dt>
+                <dd>{r.responsibilities}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="split__body">
+          <h3 class="subhead reveal">Publication standards</h3>
+          <ol class="objectives" aria-label="Publication standards">
+            {standards.standards.map((item, i) => (
+              <li class="reveal" style={`--i:${i}`}>
+                <span class="objectives__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span><strong>{item.title}.</strong> {item.text}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="clause__ref reveal"><a href={withBase('/publications/#standards')}>Standards for publications</a></p>
+          <div class="clauses">
+            {governance.editorial.sections.map((id) => <CharterClause id={id} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="review-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Review and approval" heading="Applications, content and amendments." id="review-title" />
+          <p class="section-intro reveal">{governance.review.lead}</p>
+        </div>
+        <div class="split__body clauses">
+          {governance.review.sections.map((id) => <CharterClause id={id} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="members-title">
+      <div class="container">
+        <SectionHead eyebrow="Members and accountability" heading="Rights, duties and fair process." id="members-title" />
+        <div class="columns">
+          <div class="reveal">
+            <h3 class="subhead">Membership</h3>
+            <ul class="ruled">
+              {governance.membership.points.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="clause__ref"><a href={withBase('/charter/#article-v')}>{governance.membership.source}</a></p>
+          </div>
+          <div class="reveal">
+            <h3 class="subhead">Accountability</h3>
+            <ul class="ruled">
+              {governance.accountability.points.map((item) => <li>{item}</li>)}
+            </ul>
+            <p class="clause__ref"><a href={withBase('/charter/#section-5-5')}>{governance.accountability.source}</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="continuity-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Continuity" heading="Administration and continuity." id="continuity-title" />
+          <p class="section-intro reveal">{governance.continuity.lead}</p>
+        </div>
+        <div class="split__body clauses">
+          {governance.continuity.sections.map((id) => <CharterClause id={id} />)}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section section--tint" aria-labelledby="continue-title">
+    <div class="container">
+      <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+      <RelatedLinks
+        items={[
+          { title: 'Organizational Charter', text: 'The full text, article by article.', url: '/charter/' },
+          { title: 'The Founding Declaration', text: 'Mission, vision and founding principles.', url: '/declaration/' },
+          { title: 'Our Team', text: 'The offices and who may be introduced.', url: '/team/' },
+          { title: 'Documents', text: 'The document library.', url: '/documents/' },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,26 @@
+---
+/** Editorial section header: running number, hairline, eyebrow label, heading, optional intro. */
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  level?: 'h1' | 'h2';
+  numbered?: boolean;
+  align?: 'left' | 'center';
+  dark?: boolean;
+  id?: string;
+}
+const { eyebrow, heading, intro, level = 'h2', numbered = true, align = 'left', dark = false, id } = Astro.props;
+const Tag = level;
+---
+<header class:list={['section-head', `section-head--${align}`, { 'section-head--dark': dark }]}>
+  {(eyebrow || numbered) && (
+    <p class="section-label reveal">
+      {numbered && <span class="section-no" aria-hidden="true"></span>}
+      {numbered && <span class="section-rule" aria-hidden="true"></span>}
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    </p>
+  )}
+  <Tag class="section-title reveal" id={id}>{heading}</Tag>
+  {intro && <p class="section-intro reveal">{intro}</p>}
+</header>

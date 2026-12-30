@@ -1,0 +1,71 @@
+/* ZenAstra Curiositas — design tokens.
+   Brand palette: ONLY these four colours. Every other tone is one of them at a lower opacity. */
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/libre-baskerville/latin-400.css';
+@import '@fontsource/libre-baskerville/latin-400-italic.css';
+@import '@fontsource/libre-baskerville/latin-700.css';
+
+:root {
+  /* Brand */
+  --white: #ffffff;
+  --oxford: #002147;
+  --black: #000000;
+  --emerald: #005b46;
+
+  /* Opacity variants (transparent versions of the four colours) */
+  --ink: rgb(0 0 0 / 0.9);
+  --ink-soft: rgb(0 0 0 / 0.7);
+  --on-dark: rgb(255 255 255 / 0.92);
+  --on-dark-soft: rgb(255 255 255 / 0.74);
+  --line: rgb(0 33 71 / 0.14);
+  --line-strong: rgb(0 33 71 / 0.3);
+  --line-on-dark: rgb(255 255 255 / 0.22);
+  --tint: rgb(0 33 71 / 0.035);
+  --tint-strong: rgb(0 33 71 / 0.07);
+  --tint-emerald: rgb(0 91 70 / 0.07);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-text: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-doc: 'Libre Baskerville', 'Iowan Old Style', Georgia, serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* code samples only: no brand typeface is monospaced */
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --fs-xl: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --fs-2xl: clamp(1.9rem, 1.4rem + 2.4vw, 3rem);
+  --fs-3xl: clamp(2.4rem, 1.6rem + 4vw, 4.4rem);
+  --fs-hero: clamp(3rem, 1.5rem + 6.2vw, 6.5rem);
+
+  /* Space & shape */
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4.4vw, 3rem);
+  --section: clamp(4.5rem, 9vw, 8.5rem);
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --measure: 68ch;
+
+  /* Glass */
+  --glass-bg: rgb(255 255 255 / 0.64);
+  --glass-bg-strong: rgb(255 255 255 / 0.82);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-hair: rgb(0 33 71 / 0.1);
+  --glass-blur: blur(22px) saturate(160%);
+  --shadow-ambient:
+    0 1px 1px rgb(0 33 71 / 0.04), 0 10px 28px -8px rgb(0 33 71 / 0.1), 0 28px 64px -24px rgb(0 33 71 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(0 33 71 / 0.05), 0 12px 32px -16px rgb(0 33 71 / 0.18);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.35s;
+  --header-h: 76px;
+}

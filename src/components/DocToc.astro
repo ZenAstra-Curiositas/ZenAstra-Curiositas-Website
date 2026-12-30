@@ -1,0 +1,23 @@
+---
+/** Contents list of a long document. Closed on narrow screens; site.ts opens it where it sits beside the text. */
+interface Item { id: string; label: string; no?: string }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<aside class="doc-toc">
+  <details class="doc-toc__box" data-open-wide>
+    <summary class="doc-toc__summary">Contents</summary>
+    <nav aria-label="Contents">
+      <ol>
+        {items.map((i) => (
+          <li>
+            <a href={`#${i.id}`}>
+              {i.no && <span class="doc-toc__no">{i.no}</span>}
+              <span>{i.label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+</aside>

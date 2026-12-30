@@ -1,0 +1,21 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Button from '../Button.astro';
+import VideoCard from '../VideoCard.astro';
+import EmptyState from '../EmptyState.astro';
+import { getVideos } from '../../lib/content.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'videos' }> }
+const { section } = Astro.props;
+const all = await getVideos();
+const items = (all.some((v) => v.data.featured) ? all.filter((v) => v.data.featured) : all).slice(0, section.limit);
+---
+<section class="section" aria-labelledby="videos-title">
+  <div class="container">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} intro={section.intro} id="videos-title" />
+    {items.length > 0
+      ? <div class="card-grid">{items.map((it, i) => <VideoCard item={it} delay={i} />)}</div>
+      : <EmptyState title={section.emptyTitle || 'No videos yet'} text={section.emptyText} />}
+    {section.button && <p class="section-cta reveal"><Button href={section.button.url} variant="ghost">{section.button.label}</Button></p>}
+  </div>
+</section>

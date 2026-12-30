@@ -1,0 +1,17 @@
+---
+import CircleMotif from '../CircleMotif.astro';
+import Laurel from '../Laurel.astro';
+import Button from '../Button.astro';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'closing' }> }
+const { section } = Astro.props;
+---
+<section class="closing section--dark" aria-labelledby="closing-title">
+  <CircleMotif class="closing__rings" ticks={120} rings={8} />
+  <div class="container closing__inner">
+    <Laurel class="closing__laurel" />
+    <h2 id="closing-title" class="closing__statement reveal">{section.statement}</h2>
+    {section.subtext && <p class="closing__sub reveal">{section.subtext}</p>}
+    {section.button && <p class="reveal"><Button href={section.button.url} variant="light">{section.button.label}</Button></p>}
+  </div>
+</section>

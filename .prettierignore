@@ -1,0 +1,24 @@
+# Build output, caches and generated files
+dist/
+.astro/
+node_modules/
+coverage/
+reports/
+playwright-report/
+test-results/
+public/admin/decap/
+public/admin/config.yml
+public/admin/site-meta.json
+package-lock.json
+
+# Institutional text is verbatim source material and the CMS owns its YAML formatting.
+content/
+public/documents/
+private-seed/
+
+# Markdown is not machine-formatted (tables and verbatim quotations).
+**/*.md
+
+# TEMPORARY: existing Astro templates are formatted only after a baseline build proves the
+# generated HTML stays identical (see PROJECT_STATUS.md, "Next steps"). Remove this line then.
+src/**/*.astro

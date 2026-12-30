@@ -1,0 +1,9 @@
+# The six organisational values. Source: Organizational Charter, Section 2.3.
+source: Organizational Charter, Section 2.3
+items:
+  - { title: Curiosity, text: "We value curiosity and asking questions. It is the first step of the scientific method." }
+  - { title: Excellence, text: "We produce work that meets high standards." }
+  - { title: Collaboration, text: "We value collaboration and teamwork. We are here to build a community across borders and cultures." }
+  - { title: Integrity, text: "We are honest, ethical, and transparent." }
+  - { title: Impact, text: "We produce works that matter." }
+  - { title: Community, text: "We are not just an organisation. We are a family." }

@@ -1,0 +1,92 @@
+# Homepage. Sections can be reordered, hidden (enabled: false) and edited in this file.
+# The official mission, vision, principles and values are managed in "Foundational statements".
+seo:
+  title: Curiosity Beyond Boundaries
+  description: ZenAstra Curiositas is an independent, student-led international science media and education initiative dedicated to making scientific knowledge accessible, engaging and meaningful.
+sections:
+  - type: hero
+    enabled: true
+    eyebrow: An Independent Student-Led International Science Media and Education Initiative
+    heading: Curiosity *Beyond* Boundaries.
+    subheading: Exploring Knowledge. Inspiring Discovery. Advancing Understanding.
+    description: ZenAstra Curiositas is an independent, student-led international science media and education initiative dedicated to making scientific knowledge accessible, engaging and meaningful.
+    showTagline: true
+    primaryButton: { label: Explore ZAC, url: /about/ }
+    secondaryButton: { label: Discover Our Publications, url: /publications/ }
+  - type: introduction
+    enabled: true
+    eyebrow: The Institution
+    heading: A student-led home for scientific curiosity.
+    body: |
+      ZenAstra Curiositas (ZAC) makes scientific knowledge and educational opportunities more accessible, engaging and meaningful for students and young people across the world, particularly those from underserved and underrepresented communities.
+
+      It is independent, international in outlook, non-profit in purpose, and led by students. Its work is science, education, media and publication.
+    button: { label: About ZAC, url: /about/ }
+  - type: mission
+    enabled: true
+    eyebrow: Our Mission
+    heading: What we are here to do.
+  - type: vision
+    enabled: true
+    eyebrow: Our Vision
+    heading: The world we hope to help build.
+  - type: principles
+    enabled: true
+    eyebrow: Founding Principles
+    heading: Seven principles.
+    intro: The identity, activities and institutional conduct of ZenAstra Curiositas are guided by these founding principles, set out in the Founding Declaration.
+    button: { label: Read the Founding Declaration, url: /declaration/ }
+  - type: disciplines
+    enabled: true
+    eyebrow: Scientific Disciplines
+    heading: The sciences we explore.
+    intro: ZAC's publications and videos are organised under these disciplines.
+  - type: initiatives
+    enabled: true
+    eyebrow: Initiatives
+    heading: Featured initiatives.
+    intro: Every initiative shows its true status. Proposed work is labelled as proposed, and nothing is described as complete until it is.
+    limit: 3
+    button: { label: All initiatives, url: /initiatives/ }
+  - type: publications
+    enabled: true
+    eyebrow: Publications
+    heading: Featured publications.
+    intro: Articles, explainers and magazine issues from ZAC's student writers and editors.
+    emptyTitle: Nothing published yet.
+    emptyText: The Organizational Charter provides for quarterly magazines and other published works. Each will appear here only once it has passed scientific review.
+    limit: 3
+    button: { label: All publications, url: /publications/ }
+  - type: videos
+    enabled: true
+    eyebrow: Media
+    heading: Featured videos.
+    intro: Educational explainers and productions from ZAC's media team.
+    emptyTitle: No videos published yet.
+    emptyText: The Organizational Charter provides for quarterly videos. They will be added to the library once published.
+    limit: 3
+    button: { label: Media library, url: /media/ }
+  - type: announcements
+    enabled: true
+    eyebrow: Announcements
+    heading: Latest announcements.
+    limit: 3
+    button: { label: All announcements, url: /announcements/ }
+  - type: structure
+    enabled: true
+    eyebrow: Organisational Structure
+    heading: How ZAC is governed.
+    intro: Until it can be legally registered, ZenAstra Curiositas is governed by its Executive Board, with the advice of its general members. The structure below is set out in the Organizational Charter. Members are introduced by name only once each has confirmed their consent.
+    button: { label: Governance, url: /governance/ }
+    secondaryButton: { label: Our team, url: /team/ }
+  - type: declaration
+    enabled: true
+    eyebrow: Founding Declaration
+    heading: The Founding Declaration of ZenAstra Curiositas.
+    intro: The foundational document of the initiative, setting out its preamble, mission, vision, principles and commitment.
+    button: { label: Read the Declaration, url: /declaration/ }
+  - type: closing
+    enabled: true
+    statement: Let curiosity know no boundaries.
+    subtext: May we continue to question what is known, explore what remains unknown and contribute to what is yet to come.
+    button: { label: Get in touch, url: /contact/ }

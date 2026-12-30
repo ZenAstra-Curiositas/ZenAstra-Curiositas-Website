@@ -1,0 +1,9 @@
+# Scientific disciplines under which ZAC's publications and videos are categorised.
+# DRAFT — drawn from the media categories in the project brief; the owner has not yet confirmed this list.
+items:
+  - { slug: physics, title: Physics, text: "Matter, energy, space and time." }
+  - { slug: quantum-science, title: Quantum Science, text: "The behaviour of nature at its smallest scales." }
+  - { slug: mathematics, title: Mathematics, text: "Number, structure, pattern and proof." }
+  - { slug: chemistry, title: Chemistry, text: "The composition and transformation of matter." }
+  - { slug: biology, title: Biology, text: "Living systems, from cells to ecosystems." }
+  - { slug: technology, title: Technology, text: "The tools and methods through which science is applied." }

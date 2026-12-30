@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Prose from '../../components/Prose.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getAnnouncements, getArchivedAnnouncements } from '../../lib/content.ts';
+import { formatDate, isoDate } from '../../lib/format.ts';
+
+export const getStaticPaths = (async () => {
+  const current = await getAnnouncements();
+  const archived = await getArchivedAnnouncements();
+  return [...current, ...archived].map((item) => ({
+    params: { id: item.id },
+    props: { item, others: current.filter((a) => a.id !== item.id).slice(0, 2) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { item, others } = Astro.props;
+const d = item.data;
+const archived = d.status === 'archived';
+---
+<Base title={d.title} description={d.summary} type="article">
+  <PageHero
+    size="compact"
+    eyebrow={archived ? 'Archived announcement' : 'Announcement'}
+    title={d.title}
+    crumbs={[{ label: 'Announcements', url: '/announcements/' }, { label: d.title }]}
+  />
+
+  <section class="section" aria-label="Announcement">
+    <div class="container detail">
+      <aside class="detail__aside" aria-label="Announcement details">
+        <dl class="facts">
+          <div class="facts__row">
+            <dt>Date</dt>
+            <dd><time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></dd>
+          </div>
+          <div class="facts__row">
+            <dt>Issued by</dt>
+            <dd>ZenAstra Curiositas</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="detail__main">
+        {archived && (
+          <p class="notice" role="note">This announcement is in the archive. It is kept for the record and may no longer be current.</p>
+        )}
+        <Prose text={item.body ?? ''} class="detail__prose" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="continue-title">
+    <div class="container">
+      <SectionHead eyebrow="Continue" heading={others.length ? 'Other notices.' : 'More from ZAC.'} id="continue-title" numbered={false} />
+      <RelatedLinks
+        label="Other announcements"
+        items={[
+          ...others.map((a) => ({ title: a.data.title, text: formatDate(a.data.date), url: `/announcements/${a.id}/` })),
+          { title: 'All announcements', text: 'The full list of notices.', url: '/announcements/' },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

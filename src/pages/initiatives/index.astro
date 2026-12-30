@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import InitiativeCard from '../../components/InitiativeCard.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import Button from '../../components/Button.astro';
+import { getInitiatives } from '../../lib/content.ts';
+import { contact } from '../../lib/data.ts';
+import { STATUS_KEY_ORDER, STATUS_MEANING, groupInitiatives, summariseInitiatives } from '../../lib/initiatives.ts';
+
+const all = await getInitiatives();
+const formOpen = Boolean(contact.formEndpoint);
+const groups = groupInitiatives(all);
+// Computed from the content itself, so the page can never claim more progress than the records show.
+const summary = summariseInitiatives(all);
+
+const headings: Record<string, string> = {
+  'in-progress': 'Work that has begun.',
+  proposed: 'Written up, not yet begun.',
+  delivered: 'Work that is finished.',
+  archived: 'Kept for the record.',
+};
+---
+<Base title="Initiatives" description={`${summary} Each initiative states plainly how far it has progressed.`}>
+  <PageHero eyebrow="Initiatives" title="ZAC initiatives." intro={summary} crumbs={[{ label: 'Initiatives' }]} />
+
+  <div class="numbered">
+    {groups.length === 0 ? (
+      <section class="section" aria-label="Initiatives">
+        <div class="container">
+          <EmptyState title="No initiatives are listed yet." text="When ZAC lists an initiative it will appear here with its true status." />
+        </div>
+      </section>
+    ) : (
+      groups.map((g, gi) => (
+        <section class:list={['section', gi % 2 === 1 && 'section--tint']} aria-labelledby={`group-${g.id}`}>
+          <div class="container">
+            <SectionHead eyebrow={g.title} heading={headings[g.id] ?? g.title} intro={g.intro} id={`group-${g.id}`} />
+            <div class="feature-list">
+              {g.items.map((it, i) => <InitiativeCard item={it} delay={i} />)}
+            </div>
+          </div>
+        </section>
+      ))
+    )}
+
+    <section class:list={['section', groups.length % 2 === 1 && 'section--tint']} aria-labelledby="key-title">
+      <div class="container split">
+        <SectionHead eyebrow="Status key" heading="What each status means." intro="Every initiative carries one of these labels. A label is only changed when the work itself changes." id="key-title" />
+        <dl class="status-key split__body">
+          {STATUS_KEY_ORDER.map((s, i) => (
+            <div class="status-key__row reveal" style={`--i:${i}`}>
+              <dt><StatusBadge status={s} /></dt>
+              <dd>{STATUS_MEANING[s]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class:list={['section', groups.length % 2 === 0 && 'section--tint']} aria-labelledby="collab-title">
+      <div class="container split">
+        <SectionHead eyebrow="Get involved" heading="Have an idea, or want to collaborate?" id="collab-title" />
+        <div class="split__body">
+          <p class="reveal">
+            Proposals to collaborate on educational, scientific or media projects are welcome.
+            {formOpen ? 'Send them through the contact page and choose the collaboration enquiry.' : 'The enquiry form is not yet switched on; the contact page says where things stand.'}
+          </p>
+          <p class="reveal"><Button href="/contact/" variant="primary">{formOpen ? 'Make a collaboration enquiry' : 'Go to the contact page'}</Button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class:list={['section', groups.length % 2 === 1 && 'section--tint']} aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Related pages"
+          items={[
+            { title: 'Publications', text: 'ZAC’s articles and special publications.', url: '/publications/' },
+            { title: 'Media', text: 'Educational explainers and productions from ZAC’s media team.', url: '/media/' },
+            { title: 'Documents', text: 'The founding documents and their web editions.', url: '/documents/' },
+            { title: 'About ZAC', text: 'What ZAC is, what it believes and where it stands today.', url: '/about/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

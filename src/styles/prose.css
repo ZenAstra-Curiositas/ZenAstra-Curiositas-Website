@@ -1,0 +1,150 @@
+/* Long-form text. Rendered Markdown is sanitised upstream (src/lib/markdown.ts); this file only styles it. */
+
+.prose {
+  max-width: var(--measure);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose h2 {
+  margin: 2.2em 0 0.6em;
+  font-size: var(--fs-2xl);
+}
+.prose h3 {
+  margin: 1.9em 0 0.5em;
+  font-size: var(--fs-xl);
+}
+.prose h4 {
+  margin: 1.6em 0 0.4em;
+  font-size: var(--fs-lg);
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.4em;
+}
+.prose li {
+  margin: 0.4em 0;
+}
+.prose li::marker {
+  color: var(--emerald);
+}
+.prose a {
+  text-decoration-color: rgb(0 91 70 / 0.55);
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--black);
+}
+.prose blockquote {
+  margin: 1.8em 0;
+  padding: 0.2em 0 0.2em 1.4em;
+  border-left: 2px solid var(--emerald);
+  font-family: var(--font-display);
+  font-size: 1.35em;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--oxford);
+}
+.prose blockquote p {
+  margin: 0;
+}
+.prose img {
+  border-radius: var(--radius-sm);
+}
+.prose figure {
+  margin: 2em 0;
+}
+.prose figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.prose hr {
+  margin: 2.5rem 0;
+}
+.prose table {
+  width: 100%;
+  margin: 1.6em 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose th,
+.prose td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  background: var(--tint);
+  font-weight: 600;
+  color: var(--oxford);
+}
+.prose code {
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+  background: var(--tint-strong);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.prose pre {
+  margin: 1.6em 0;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--tint-strong);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Lead paragraphs (introductions) */
+.prose--lead {
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+}
+.prose--lead p:first-child {
+  font-size: calc(var(--fs-lg) * 1.12);
+  color: var(--black);
+}
+
+/* Document text: Libre Baskerville, as in the printed Founding Declaration and Charter */
+.prose--doc {
+  max-width: 44rem;
+  font-family: var(--font-doc);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.prose--doc h2,
+.prose--doc h3,
+.prose--doc h4 {
+  line-height: 1.15;
+}
+.prose--doc blockquote {
+  font-size: 1.2em;
+}
+
+/* On Oxford Blue */
+.prose--on-dark,
+.prose--on-dark p,
+.prose--on-dark li {
+  color: var(--on-dark);
+}
+.prose--on-dark a {
+  color: var(--white);
+  text-decoration-color: rgb(255 255 255 / 0.5);
+}
+.prose--on-dark strong {
+  color: var(--white);
+}
+.prose--on-dark li::marker {
+  color: var(--on-dark-soft);
+}

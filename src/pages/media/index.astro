@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import ListFilters from '../../components/ListFilters.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getVideos } from '../../lib/content.ts';
+import { standards, taxonomies, social } from '../../lib/data.ts';
+
+const items = await getVideos();
+const categories = [...new Set(items.map((v) => v.data.category))].sort(
+  (a, b) => taxonomies.videoCategories.indexOf(a) - taxonomies.videoCategories.indexOf(b),
+);
+const planned = standards.contentTypes.filter((c) => c.area === 'media');
+const intro = items.length
+  ? 'Educational videos and productions from ZAC.'
+  : 'ZAC has not published any videos yet. This is where its educational videos and productions will appear.';
+const filterable = items.length > 1;
+const channels = social.links.filter((l) => l.platform === 'youtube');
+---
+<Base title="Media" description={intro}>
+  <PageHero eyebrow="Media" title="The media library." intro={intro} crumbs={[{ label: 'Media' }]} />
+
+  <div class="numbered">
+    <section class="section" aria-labelledby="library-title" data-filter-root={filterable ? '' : undefined} data-noun="video">
+      <div class="container">
+        <SectionHead eyebrow="Videos" heading={items.length ? 'Watch and learn.' : 'No videos published yet.'} id="library-title" />
+        {items.length === 0 ? (
+          <EmptyState title="The video library is empty." text="Videos appear here only once they have been published. No sample or placeholder videos are shown." />
+        ) : (
+          <Fragment>
+            {filterable && (
+              <ListFilters noun="video" groups={[{ key: 'category', label: 'Subject', all: 'All subjects', options: categories }]} />
+            )}
+            <div class="card-grid">
+              {items.map((v, i) => <VideoCard item={v} delay={i} large={v.data.featured && items.length > 2} />)}
+            </div>
+            <div data-filter-empty hidden>
+              <EmptyState title="No videos match those filters." text="Try a different search, or clear the filters." />
+            </div>
+          </Fragment>
+        )}
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="planned-title">
+      <div class="container split">
+        <SectionHead
+          eyebrow="Planned formats"
+          heading="What ZAC plans to produce."
+          intro={items.length ? `As set out in the ${standards.source}.` : `As set out in the ${standards.source}. This is a plan: no video has been published yet.`}
+          id="planned-title"
+        />
+        <div class="split__body">
+          <dl class="facts">
+            {planned.map((c) => (
+              <div class="facts__row">
+                <dt>{c.title}</dt>
+                <dd>Planned: {c.cadence.toLowerCase()}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="source-note">Every production must be accurate, accessible to students and pass scientific review before it is published.</p>
+          {channels.length === 0 && <p class="source-note">ZAC has not published an official video channel.</p>}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Related pages"
+          items={[
+            { title: 'Publications', text: 'Articles, explainers and magazine issues.', url: '/publications/' },
+            { title: 'Initiatives', text: 'Projects, each with its true status.', url: '/initiatives/' },
+            { title: 'Privacy notice', text: 'What happens when you play a video.', url: '/privacy/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

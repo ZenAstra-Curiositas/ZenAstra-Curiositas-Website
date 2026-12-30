@@ -1,0 +1,30 @@
+# The seven founding principles. `description` is the text of the Founding Declaration; `summary` is a short site-written line.
+items:
+  - numeral: I
+    title: Intellectual Curiosity
+    summary: The continuous pursuit of knowledge.
+    description: We uphold the continuous pursuit of knowledge, encouraging individuals to question established assumptions, explore unfamiliar ideas and seek a deeper understanding of the world.
+  - numeral: II
+    title: Accessibility and Equity
+    summary: Knowledge open regardless of place or circumstance.
+    description: We believe that access to scientific knowledge and educational opportunities should not be determined by geographical location or socioeconomic circumstances. We endeavour to make our resources accessible to individuals from diverse backgrounds.
+  - numeral: III
+    title: Academic Integrity
+    summary: Honesty, accuracy and the ethical communication of science.
+    description: We are committed to intellectual honesty, factual accuracy, responsible research and the ethical communication of scientific knowledge.
+  - numeral: IV
+    title: Independence
+    summary: A student-led identity, responsible for its own direction.
+    description: We uphold our institutional independence and student-led identity, retaining responsibility for our objectives, activities and organisational direction.
+  - numeral: V
+    title: Inclusivity and Respect
+    summary: Diverse voices, mutual respect, constructive exchange.
+    description: We welcome individuals with diverse backgrounds, perspectives, disciplines and experiences, fostering an environment of mutual respect and constructive intellectual exchange.
+  - numeral: VI
+    title: Collaboration
+    summary: Shared knowledge across disciplines, communities and borders.
+    description: We recognise the value of cooperation and the exchange of ideas in advancing knowledge. We encourage meaningful collaboration across disciplines, communities and geographical boundaries.
+  - numeral: VII
+    title: Excellence and Responsibility
+    summary: Quality and consistency, with the duty that comes with sharing knowledge.
+    description: We strive for quality, consistency and continuous improvement in our work, recognising that the dissemination of knowledge carries an obligation to act responsibly.

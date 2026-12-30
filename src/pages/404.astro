@@ -1,0 +1,39 @@
+---
+/**
+ * The "page not found" page. It is built as dist/404.html, which GitHub Pages serves with a 404 status for any
+ * address that does not exist, so every link on it must be base-path safe (never relative).
+ */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Button from '../components/Button.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+---
+<Base title="Page not found" description="The page you asked for does not exist on this website." noindex>
+  <PageHero
+    eyebrow="Error 404"
+    title="Page not found."
+    intro="There is no page at this address. It may be mistyped, or the page may have moved or not been published."
+  >
+    <Button href="/" variant="primary">Go to the homepage</Button>
+    <button type="button" class="btn btn--ghost" data-search-open aria-haspopup="dialog">Search the website</button>
+  </PageHero>
+
+  <section class="section section--tint" aria-labelledby="sections-title">
+    <div class="container split">
+      <SectionHead eyebrow="Find your way" heading="Main sections." id="sections-title" numbered={false} />
+      <RelatedLinks
+        label="Main sections"
+        items={[
+          { title: 'About ZAC', text: 'Who we are, our mission and our principles.', url: '/about/' },
+          { title: 'Initiatives', text: 'What ZAC is proposing and developing.', url: '/initiatives/' },
+          { title: 'Publications', text: 'Scientific articles, explainers and magazine issues.', url: '/publications/' },
+          { title: 'Media', text: 'Videos and other media.', url: '/media/' },
+          { title: 'Documents', text: 'The founding documents.', url: '/documents/' },
+          { title: 'Announcements', text: 'Official notices.', url: '/announcements/' },
+          { title: 'Contact', text: 'How to reach ZAC.', url: '/contact/' },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

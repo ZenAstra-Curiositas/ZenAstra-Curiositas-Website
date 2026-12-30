@@ -1,0 +1,39 @@
+---
+/**
+ * Search, filter and sort controls for a card list (publications, media). Progressive enhancement:
+ * src/scripts/filters.ts drives it, and it is hidden when JavaScript is unavailable, where every item stays visible.
+ * Each item carries data-item plus one data-<key> attribute per filter group.
+ */
+interface Group { key: string; label: string; all: string; options: string[] }
+interface Props { noun: string; groups: Group[] }
+const { noun, groups } = Astro.props;
+---
+<form class="filters" data-filter-form role="search" aria-label={`Filter ${noun}s`}>
+  <div class="filters__row filters__row--fields">
+    <div class="field">
+      <label for="filter-q">Search</label>
+      <input id="filter-q" type="search" data-filter-search autocomplete="off" spellcheck="false" />
+    </div>
+    {groups.map((g) => (
+      <div class="field">
+        <label for={`filter-${g.key}`}>{g.label}</label>
+        <select id={`filter-${g.key}`} data-filter-key={g.key}>
+          <option value="">{g.all}</option>
+          {g.options.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      </div>
+    ))}
+    <div class="field">
+      <label for="filter-sort">Sort by</label>
+      <select id="filter-sort" data-filter-sort>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title, A to Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="filters__row">
+    <p class="filter-count" data-filter-count role="status" aria-live="polite"></p>
+    <button type="button" class="filter-reset" data-filter-reset>Clear filters</button>
+  </div>
+</form>

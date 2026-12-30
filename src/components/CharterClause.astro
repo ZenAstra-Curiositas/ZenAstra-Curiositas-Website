@@ -1,0 +1,19 @@
+---
+/** One section of the Organizational Charter, quoted from the single transcription, with a link to it in context. */
+import { charter } from '../lib/data.ts';
+import { withBase } from '../lib/url.ts';
+import Prose from './Prose.astro';
+import ReviewMark from './ReviewMark.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+const section = charter.articles.flatMap((a) => a.sections).find((s) => s.id === id);
+if (!section) throw new Error(`Charter section "${id}" does not exist`);
+---
+<div class="clause reveal">
+  <h3 class="clause__title">{section.heading}{section.review && <ReviewMark />}</h3>
+  <Prose text={section.body} />
+  {section.note && <p class="clause__note">{section.note}</p>}
+  <p class="clause__ref">
+    <a href={withBase(`/charter/#section-${id.replace('.', '-')}`)}>Charter § {id}<span class="visually-hidden">: {section.heading}</span></a>
+  </p>
+</div>

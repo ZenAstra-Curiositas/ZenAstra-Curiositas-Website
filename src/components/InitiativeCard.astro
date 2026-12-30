@@ -1,0 +1,23 @@
+---
+import Img from './Img.astro';
+import CoverArt from './CoverArt.astro';
+import StatusBadge from './StatusBadge.astro';
+import { withBase } from '../lib/url.ts';
+import { formatMonthYear, isoDate } from '../lib/format.ts';
+import type { Initiative } from '../lib/content.ts';
+interface Props { item: Initiative; delay?: number }
+const { item, delay = 0 } = Astro.props;
+const d = item.data;
+---
+<article class="card initiative-card reveal" style={`--i:${delay}`} data-item data-status={d.status} data-category={d.category} data-title={d.title.toLowerCase()} data-date={isoDate(d.date)}
+  data-text={`${d.title} ${d.summary} ${d.category}`.toLowerCase()}>
+  <div class="card__media">
+    {d.cover ? <Img src={d.cover} alt={d.coverAlt} /> : <CoverArt seed={d.title} />}
+    <StatusBadge status={d.status} class="card__badge" />
+  </div>
+  <div class="card__body">
+    <p class="card__meta">{d.category} · {formatMonthYear(d.date)}</p>
+    <h3 class="card__title"><a href={withBase(`/initiatives/${item.id}/`)}>{d.title}</a></h3>
+    <p class="card__text">{d.summary}</p>
+  </div>
+</article>

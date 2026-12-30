@@ -1,0 +1,20 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Button from '../Button.astro';
+import StructureDiagram from '../StructureDiagram.astro';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'structure' }> }
+const { section } = Astro.props;
+---
+<section class="section" aria-labelledby="structure-title">
+  <div class="container">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} intro={section.intro} id="structure-title" />
+    <StructureDiagram />
+    {(section.button || section.secondaryButton) && (
+      <p class="section-cta btn-row reveal">
+        {section.button && <Button href={section.button.url} variant="ghost">{section.button.label}</Button>}
+        {section.secondaryButton && <Button href={section.secondaryButton.url} variant="ghost">{section.secondaryButton.label}</Button>}
+      </p>
+    )}
+  </div>
+</section>

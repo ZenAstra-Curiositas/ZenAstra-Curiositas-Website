@@ -1,0 +1,47 @@
+# Foundational statements. Source: The Founding Declaration of ZenAstra Curiositas, and the Organizational Charter §1.2.
+meaning:
+  parts:
+    - { term: Zen, text: 'Derived from "Zenith", meaning the highest point or peak.' }
+    - { term: Astra, text: 'Meaning "stars" or "cosmos".' }
+    - { term: Curiositas, text: 'A Latin term meaning "inquisitiveness" or "a desire to know".' }
+  combined: 'Together, ZenAstra Curiositas means: "The curiosity that matches the height of the highest star in the sky".'
+  source: Organizational Charter, Section 1.2
+mission:
+  lead: Our mission is to make scientific knowledge and educational opportunities more accessible, engaging and meaningful for students and young individuals across the world, particularly those from underserved and underrepresented communities.
+  body: |
+    We endeavour to achieve this through the development and dissemination of accessible scientific publications, educational resources, informative media and collaborative intellectual initiatives.
+
+    We seek to cultivate scientific literacy, encourage critical thinking, nurture creativity and provide opportunities for young individuals to participate in the exchange and communication of knowledge.
+
+    Through our work, we aspire to transform curiosity into understanding, understanding into capability and capability into meaningful contribution.
+  emphasis:
+    - Scientific literacy
+    - Critical thinking
+    - Creativity
+    - Accessible educational resources
+    - Scientific communication
+    - Collaborative intellectual initiatives
+vision:
+  lead: We envision a world in which the pursuit of knowledge is accessible to all, where intellectual curiosity is encouraged without boundaries and where every young mind is empowered to explore its potential.
+  body: |
+    We aspire to contribute to the emergence of a globally connected generation of scientifically informed, intellectually independent and socially responsible individuals who approach the challenges of humanity with knowledge, creativity and reason.
+
+    Our long-term aspiration is to establish ZenAstra Curiositas as a respected international platform for scientific communication, educational advancement and youth intellectual engagement, contributing meaningfully to a culture in which knowledge is shared, curiosity is celebrated, and discovery is encouraged.
+commitment:
+  body: |
+    We recognise that establishing ZenAstra Curiositas represents not the fulfilment of an ambition, but the beginning of a continuing responsibility.
+
+    We therefore commit ourselves to pursuing our mission with dedication, integrity, intellectual humility and a willingness to learn and improve.
+
+    We undertake to develop educational resources and scientific publications responsibly, maintain the credibility of our work, encourage meaningful participation and provide opportunities for young individuals to contribute their knowledge and creativity.
+
+    We shall endeavour to ensure that our activities remain aligned with our founding principles and that the initiative continues to serve its educational purpose with sincerity and accountability.
+
+    Above all, we commit ourselves to remembering that the value of an institution is measured not merely by its ambitions or recognition, but by the meaningful contributions it makes to the people and communities it serves.
+purposes:
+  source: Organizational Charter, Section 2.2
+  items:
+    - To produce high-quality scientific content (such as videos, magazines, articles, posters, journals, etc.) to make science accessible, engaging, and meaningful — and to spark curiosity in young minds.
+    - To provide a platform for young scientists, writers, and creators to collaborate across borders.
+    - To bridge the gap between academic science and public understanding.
+    - To inspire the next generation of scientists, engineers, and thinkers.

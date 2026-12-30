@@ -1,0 +1,20 @@
+---
+import SectionHead from '../SectionHead.astro';
+import CircleMotif from '../CircleMotif.astro';
+import Laurel from '../Laurel.astro';
+import Prose from '../Prose.astro';
+import { identity } from '../../lib/data.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'vision' }> }
+const { section } = Astro.props;
+const v = identity.vision;
+---
+<section class="section section--dark vision" aria-labelledby="vision-title">
+  <CircleMotif class="vision__rings" ticks={96} rings={7} />
+  <div class="container">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} id="vision-title" dark />
+    <blockquote class="vision__lead reveal"><p>{v.lead}</p></blockquote>
+    <Laurel class="vision__laurel" />
+    <Prose text={v.body} class="vision__body prose--on-dark reveal" />
+  </div>
+</section>

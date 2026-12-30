@@ -1,0 +1,10 @@
+---
+interface Props { title: string; text?: string; class?: string }
+const { title, text, class: cls = '' } = Astro.props;
+---
+<div class:list={['empty-state', cls]}>
+  <svg class="empty-state__mark" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="24" cy="24" r="22" opacity=".5" /><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="7" opacity=".7" /><path d="M24 2v6M24 40v6M2 24h6M40 24h6" opacity=".6" /></svg>
+  <h3>{title}</h3>
+  {text && <p>{text}</p>}
+  <slot />
+</div>

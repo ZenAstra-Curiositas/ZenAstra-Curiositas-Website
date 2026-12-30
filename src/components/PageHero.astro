@@ -1,0 +1,21 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+/** Head of an inner page: breadcrumbs, eyebrow, the one <h1>, an introduction and optional actions. Static on purpose: the title is the first thing painted, never animated in. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  crumbs?: { label: string; url?: string }[];
+  size?: 'default' | 'compact';
+}
+const { eyebrow, title, intro, crumbs = [], size = 'default' } = Astro.props;
+---
+<section class:list={['page-hero', `page-hero--${size}`]}>
+  <div class="container">
+    {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="page-hero__title">{title}</h1>
+    {intro && <p class="page-hero__intro">{intro}</p>}
+    <div class="page-hero__actions"><slot /></div>
+  </div>
+</section>

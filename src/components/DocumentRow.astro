@@ -1,0 +1,43 @@
+---
+import Button from './Button.astro';
+import { kindLabel } from '../lib/documents.ts';
+import { publicFile } from '../lib/files.ts';
+import { withBase } from '../lib/url.ts';
+import type { DocumentEntry } from '../lib/content.ts';
+/** One entry in the document library catalogue. File facts (size, existence) are measured at build time. */
+interface Props { item: DocumentEntry; number: number }
+const { item, number } = Astro.props;
+const d = item.data;
+// A date is shown only when it was verified in the source document. Register-controlled dates use the approved value when there is one.
+const dateValue = d.dateValue;
+// Some originals are not published: those entries have a web page only.
+const file = d.file ? publicFile(d.file) : undefined;
+const fileUrl = d.file ? withBase(d.file) : undefined;
+---
+<article class:list={['doc-row', 'reveal', { 'doc-row--archived': d.archived }]}>
+  <p class="doc-row__no" aria-hidden="true">N° {String(number).padStart(2, '0')}</p>
+  <div class="doc-row__main">
+    <p class="card__meta">{kindLabel[d.kind]}{d.archived ? ' · Archived' : ''}</p>
+    <h3 class="doc-row__title"><a href={withBase(`/documents/${item.id}/`)}>{d.title}</a></h3>
+    <p class="doc-row__text">{d.description}</p>
+  </div>
+  <div class="doc-row__side">
+    <dl class="meta-list">
+      {d.revision && (<div><dt>Revision</dt><dd>{d.revision}</dd></div>)}
+      {d.verified && dateValue && (<div><dt>{d.dateLabel || 'Date'}</dt><dd>{dateValue}</dd></div>)}
+      {d.pages && (<div><dt>Pages</dt><dd>{d.pages}</dd></div>)}
+      <div><dt>File</dt><dd>{!file ? 'Web edition only' : file.exists ? `${file.format}, ${file.size}` : 'Not available'}</dd></div>
+    </dl>
+    <div class="doc-row__actions">
+      {d.htmlPage && <Button href={d.htmlPage} variant="primary">Read the text</Button>}
+      {file?.exists && !d.htmlPage && <Button href={fileUrl!} variant="primary" external>View PDF<span class="visually-hidden"> (opens in a new tab)</span></Button>}
+      {file?.exists && (
+        <p class="doc-row__links">
+          {d.htmlPage && <a class="doc-row__link" href={fileUrl} target="_blank" rel="noopener noreferrer">View PDF<span class="visually-hidden"> (opens in a new tab)</span></a>}
+          <a class="doc-row__link" href={fileUrl} download>Download PDF<span class="visually-hidden">, {file.size}</span></a>
+        </p>
+      )}
+      {file && !file.exists && <p class="doc-row__missing">The PDF is not available at the moment.</p>}
+    </div>
+  </div>
+</article>

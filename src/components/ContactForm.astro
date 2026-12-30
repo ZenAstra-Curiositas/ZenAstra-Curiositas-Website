@@ -1,0 +1,54 @@
+---
+import { CONTACT_LIMITS } from '../lib/contact-validation.ts';
+import { withBase } from '../lib/url.ts';
+/**
+ * The enquiry form. It is rendered ONLY when a real form endpoint is configured (content/settings/contact.yml),
+ * so the page can never offer a form that does not deliver. Without JavaScript the browser submits it
+ * normally; with JavaScript it is validated inline and sent in the background (src/scripts/contact.ts).
+ */
+interface Props { endpoint: string; enquiries: { id: string; title: string }[] }
+const { endpoint, enquiries } = Astro.props;
+---
+<form class="form" data-contact-form action={endpoint} method="post" aria-labelledby="contact-form-title">
+  <h2 id="contact-form-title" class="form__title">Send a message</h2>
+  <p class="form__lead">All fields are required. We use your details only to reply to your message.</p>
+
+  <div class="field">
+    <label for="cf-name">Your name</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength={CONTACT_LIMITS.name} aria-describedby="cf-name-error" />
+    <p class="field__error" id="cf-name-error" data-error-for="name" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="cf-email">Email address</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength={CONTACT_LIMITS.email} aria-describedby="cf-email-hint cf-email-error" />
+    <p class="field__hint" id="cf-email-hint">We will reply to this address.</p>
+    <p class="field__error" id="cf-email-error" data-error-for="email" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="cf-enquiry">Kind of enquiry</label>
+    <select id="cf-enquiry" name="enquiry" required aria-describedby="cf-enquiry-error">
+      <option value="" disabled selected>Choose one</option>
+      {enquiries.map((e) => <option value={e.id}>{e.title}</option>)}
+    </select>
+    <p class="field__error" id="cf-enquiry-error" data-error-for="enquiry" hidden></p>
+  </div>
+
+  <div class="field">
+    <label for="cf-message">Your message</label>
+    <textarea id="cf-message" name="message" rows="7" required minlength={CONTACT_LIMITS.messageMin} maxlength={CONTACT_LIMITS.messageMax} aria-describedby="cf-message-hint cf-message-error"></textarea>
+    <p class="field__hint" id="cf-message-hint">Please do not include sensitive personal information.</p>
+    <p class="field__error" id="cf-message-error" data-error-for="message" hidden></p>
+  </div>
+
+  <input type="hidden" name="_subject" value="ZAC website enquiry" />
+  <p class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+
+  <p class="form-status" data-form-status tabindex="-1" hidden></p>
+
+  <div class="form__actions">
+    <button type="submit" class="btn btn--primary">Send message<svg class="btn__arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" /></svg></button>
+  </div>
+  <p class="form__privacy">Messages are delivered through Formspree, a third-party form service. This website does not store them. See the <a href={withBase('/privacy/')}>privacy notice</a>.</p>
+</form>

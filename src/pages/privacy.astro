@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import DocToc from '../components/DocToc.astro';
+import Prose from '../components/Prose.astro';
+import SectionHead from '../components/SectionHead.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { privacy, contact } from '../lib/data.ts';
+import { formatDate, isoDate } from '../lib/format.ts';
+import { withBase } from '../lib/url.ts';
+
+// The wording follows the configuration: the form counts as open only when a delivery endpoint is set.
+const formOpen = Boolean(contact.formEndpoint);
+const email = contact.enquiries.find((e) => e.email)?.email;
+const glance = [
+  ...privacy.glance,
+  { label: 'Contact form', value: formOpen ? privacy.contactGlance.open : privacy.contactGlance.closed },
+];
+const toc = privacy.sections.map((s) => ({ id: s.id, label: s.heading }));
+---
+<Base title={privacy.seo.title} description={privacy.seo.description}>
+  <PageHero eyebrow="Transparency" title="Privacy notice." intro={privacy.intro} crumbs={[{ label: 'Privacy notice' }]} />
+
+  <section class="section" aria-label="The privacy notice">
+    <div class="container doc-layout">
+      <DocToc items={toc} />
+      <div class="doc-body">
+        <p class="doc-updated">Last updated <time datetime={isoDate(privacy.updated)}>{formatDate(privacy.updated)}</time></p>
+
+        <h2 class="visually-hidden" id="at-a-glance">At a glance</h2>
+        <dl class="glance doc-glance">
+          {glance.map((f) => (
+            <div class="glance__row">
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {privacy.sections.map((s) => (
+          <section class="doc-section" id={s.id} aria-labelledby={`h-${s.id}`}>
+            <h2 id={`h-${s.id}`}>{s.heading}</h2>
+            {s.body && <Prose text={s.body} variant="doc" />}
+            {s.special === 'contact-form' && (
+              <Fragment>
+                <Prose text={formOpen ? privacy.contactForm.open : privacy.contactForm.closed} variant="doc" />
+                {formOpen && privacy.contactForm.retention && <Prose text={privacy.contactForm.retention} variant="doc" />}
+              </Fragment>
+            )}
+            {s.special === 'requests' && (
+              <div class="prose prose--doc">
+                <p>
+                  {email ? (
+                    <Fragment>Write to <a href={`mailto:${email}`}>{email}</a>.</Fragment>
+                  ) : formOpen ? (
+                    <Fragment>Use the form on the <a href={withBase('/contact/')}>contact page</a>.</Fragment>
+                  ) : (
+                    <Fragment>No public contact address or form is open yet. The <a href={withBase('/contact/')}>contact page</a> shows the current position.</Fragment>
+                  )}
+                </p>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="continue-title">
+    <div class="container">
+      <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+      <RelatedLinks
+        items={[
+          { title: 'Contact', text: 'How to write to ZAC, and whether that is open yet.', url: '/contact/' },
+          { title: 'Documents', text: 'The founding documents and their web editions.', url: '/documents/' },
+          { title: 'Governance', text: 'How ZAC is organised and who decides what.', url: '/governance/' },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

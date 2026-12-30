@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Introduction from '../components/home/Introduction.astro';
+import Mission from '../components/home/Mission.astro';
+import Vision from '../components/home/Vision.astro';
+import Principles from '../components/home/Principles.astro';
+import Disciplines from '../components/home/Disciplines.astro';
+import Initiatives from '../components/home/Initiatives.astro';
+import Publications from '../components/home/Publications.astro';
+import Videos from '../components/home/Videos.astro';
+import Announcements from '../components/home/Announcements.astro';
+import Structure from '../components/home/Structure.astro';
+import DeclarationSection from '../components/home/DeclarationSection.astro';
+import Closing from '../components/home/Closing.astro';
+import { home } from '../lib/data.ts';
+import { getInstitution } from '../lib/institution.ts';
+
+const inst = await getInstitution();
+const sections = home.sections.filter((s) => s.enabled);
+---
+<Base description={home.seo.description} jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ZenAstra Curiositas', description: inst.tagline }}>
+  <div class="numbered">
+    {sections.map((s) => {
+      switch (s.type) {
+        case 'hero': return <Hero section={s} />;
+        case 'introduction': return <Introduction section={s} />;
+        case 'mission': return <Mission section={s} />;
+        case 'vision': return <Vision section={s} />;
+        case 'principles': return <Principles section={s} />;
+        case 'disciplines': return <Disciplines section={s} />;
+        case 'initiatives': return <Initiatives section={s} />;
+        case 'publications': return <Publications section={s} />;
+        case 'videos': return <Videos section={s} />;
+        case 'announcements': return <Announcements section={s} />;
+        case 'structure': return <Structure section={s} />;
+        case 'declaration': return <DeclarationSection section={s} />;
+        case 'closing': return <Closing section={s} />;
+      }
+    })}
+  </div>
+</Base>

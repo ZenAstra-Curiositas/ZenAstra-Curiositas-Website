@@ -1,0 +1,86 @@
+# Privacy notice. Every statement here describes how the website actually behaves. If you change the hosting, the
+# contact service, the video players, or add analytics, an editor area or any other service, update this file first.
+# The contact-form wording switches by itself when a form endpoint is set in content/settings/contact.yml.
+seo:
+  title: Privacy notice
+  description: What the ZenAstra Curiositas website does with information about visitors. No cookies or analytics, videos load only when you press play, and search runs in your browser.
+intro: What this website does with information about you, described as the website actually works.
+updated: 2026-12-28
+glance:
+  - { label: Cookies, value: This website sets none }
+  - { label: Analytics and ads, value: None }
+  - { label: Browser storage, value: Nothing is saved }
+  - { label: Accounts and newsletter, value: There are none }
+  - { label: Videos, value: "Loaded from YouTube or Vimeo only when you press play" }
+  - { label: Search, value: Runs in your browser }
+  - { label: Hosting, value: "GitHub Pages, which logs IP addresses" }
+contactGlance:
+  closed: Not yet open
+  open: "Sent through Formspree, a third-party service"
+sections:
+  - id: visiting
+    heading: Visiting the website
+    body: |
+      ZenAstra Curiositas is an independent, student-led initiative and is not yet legally registered. This notice covers this website.
+
+      The website is published with [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), a hosting service run by GitHub. To receive a page, your browser has to send the host your IP address and some technical details. GitHub states that it logs and stores the IP addresses of visitors to GitHub Pages sites for security purposes, whether or not they have a GitHub account. The [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) explains how GitHub handles that information.
+
+      The website itself is a set of ready-made files. ZAC runs no server of its own and adds no logging of its own.
+  - id: cookies
+    heading: Cookies, tracking and storage
+    body: |
+      The website sets no cookies and saves nothing in your browser's local or session storage. It contains no analytics, advertising or tracking scripts.
+
+      Its fonts, images, style sheets and scripts are served from the website itself, so reading a page does not contact any other company apart from the host.
+  - id: videos
+    heading: Videos
+    body: |
+      A video appears as a still cover. Nothing is requested from YouTube or Vimeo until you press play.
+
+      When you do, the player is loaded from that service, which then receives your IP address and details of your browser, and may store information on your device.
+
+      - YouTube videos use the privacy-enhanced address, youtube-nocookie.com. YouTube says that viewing a video this way does not personalise your YouTube experience or the advertising in the player.
+      - Vimeo videos are requested with its "do not track" setting. Vimeo says this stops it setting new cookies other than those it needs for security, although cookies you already have from Vimeo may still be sent.
+
+      Neither setting makes you anonymous. The [Google Privacy Policy](https://policies.google.com/privacy) and the [Vimeo Privacy Policy](https://vimeo.com/privacy) apply once a player is loaded.
+  - id: search
+    heading: Search
+    body: |
+      Search downloads a list of the website's own public pages and searches it on your device. What you type is not sent to ZAC or to anyone else.
+  - id: contact-form
+    heading: Contacting ZAC
+    special: contact-form
+  - id: documents-and-links
+    heading: Documents and links to other websites
+    body: |
+      The documents in the library are served from this website, so opening one is like opening any other page here.
+
+      Some pages link to other websites. Once you follow such a link, that website's privacy practices apply.
+  - id: people
+    heading: People named on this website
+    body: |
+      A person's team profile is published only with their consent, and after their name and position have been checked. Profiles do not include dates of birth, ages, identification numbers, home addresses or private contact details.
+  - id: administration
+    heading: Sign-in and administration
+    body: |
+      This website has no accounts and no sign-in, and at present no administration area. If an area for ZAC's editors is added, this notice will describe it.
+  - id: requests
+    heading: Questions and requests
+    special: requests
+    body: |
+      If something about you appears on this website and you would like it corrected or removed, ZAC should hear from you.
+  - id: changes
+    heading: Changes to this notice
+    body: |
+      This notice describes how the website worked on the date shown at the top. It will be revised when the website changes in a way that affects information about you.
+contactForm:
+  closed: |
+    This website has no working contact form, so no message can be sent through it.
+
+    You can write to [zenastracuriositas@gmail.com](mailto:zenastracuriositas@gmail.com) from your own email program. Your address and message then reach ZAC through Google's Gmail service, under the [Google Privacy Policy](https://policies.google.com/privacy). ZAC uses what you send to reply to you. Please do not include sensitive personal information. If you are a young person, ask a parent, guardian or teacher before sending your details to anyone online.
+  open: |
+    When you send the contact form, your browser sends your name, your email address, the kind of enquiry and your message to Formspree, a third-party form service. Formspree also receives your IP address and browser details. It processes the message, may keep a copy of it under [its own privacy policy](https://formspree.io/legal/privacy-policy/), and passes it to ZAC by email. This website does not store it.
+
+    ZAC uses your details to reply to you. Please do not include sensitive personal information. If you are a young person, ask a parent, guardian or teacher before sending your details to anyone online.
+  # How long ZAC keeps messages. Decide this before opening the form, then write it here (it is shown when not empty).
+  retention: ""

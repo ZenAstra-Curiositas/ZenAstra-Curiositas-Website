@@ -1,0 +1,18 @@
+---
+/** Carefully composed concentric circles with fine graduation marks — an observatory-dial motif. Decorative. */
+interface Props { class?: string; ticks?: number; rings?: number }
+const { class: cls = '', ticks = 72, rings = 5 } = Astro.props;
+const cx = 300, cy = 300;
+// A circle cannot have a negative radius, so rings that do not fit inside the dial are dropped.
+const radii = Array.from({ length: rings }, (_, i) => 290 - i * 46).filter((r) => r > 0);
+const marks = Array.from({ length: ticks }, (_, i) => {
+  const a = (i / ticks) * Math.PI * 2;
+  const long = i % 6 === 0;
+  const r1 = 292, r2 = long ? 276 : 284;
+  return { x1: cx + Math.cos(a) * r1, y1: cy + Math.sin(a) * r1, x2: cx + Math.cos(a) * r2, y2: cy + Math.sin(a) * r2, long };
+});
+---
+<svg class:list={['circle-motif', cls]} viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+  {radii.map((r, i) => <circle cx={cx} cy={cy} r={r} stroke-width={i === 0 ? 1 : 0.6} opacity={i === 0 ? 0.9 : 0.55 - i * 0.07} />)}
+  {marks.map((m) => <line x1={m.x1.toFixed(2)} y1={m.y1.toFixed(2)} x2={m.x2.toFixed(2)} y2={m.y2.toFixed(2)} stroke-width={m.long ? 1 : 0.6} opacity={m.long ? 0.9 : 0.5} />)}
+</svg>

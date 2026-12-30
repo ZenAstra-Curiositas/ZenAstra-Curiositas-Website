@@ -1,0 +1,78 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Prose from '../../components/Prose.astro';
+import Button from '../../components/Button.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getDocuments } from '../../lib/content.ts';
+import { kindLabel } from '../../lib/documents.ts';
+import { publicFile } from '../../lib/files.ts';
+import { withBase } from '../../lib/url.ts';
+
+export const getStaticPaths = (async () => {
+  const all = await getDocuments();
+  return all.map((item) => ({ params: { id: item.id }, props: { item, others: all.filter((d) => d.id !== item.id) } }));
+}) satisfies GetStaticPaths;
+
+const { item, others } = Astro.props;
+const d = item.data;
+// A date appears only when it was verified; a register-controlled date uses the approved value when there is one.
+const dateValue = d.dateValue;
+// Some originals are not published: those entries have a web page only.
+const file = d.file ? publicFile(d.file) : undefined;
+const fileUrl = d.file ? withBase(d.file) : undefined;
+---
+<Base title={d.htmlPage ? `${d.title} (document record)` : d.title} description={d.description}>
+  <PageHero
+    size="compact"
+    eyebrow={`${kindLabel[d.kind]}${d.archived ? ' · Archived' : ''}`}
+    title={d.title}
+    crumbs={[{ label: 'Documents', url: '/documents/' }, { label: d.title }]}
+  />
+
+  <div class="numbered">
+    <section class="section" aria-label="Document">
+      <div class="container detail">
+        <aside class="detail__aside" aria-label="File details">
+          <dl class="facts">
+            {d.revision && <div class="facts__row"><dt>Revision</dt><dd>{d.revision}</dd></div>}
+            {d.verified && dateValue && <div class="facts__row"><dt>{d.dateLabel || 'Date'}</dt><dd>{dateValue}</dd></div>}
+            {d.pages && <div class="facts__row"><dt>Pages</dt><dd>{d.pages}</dd></div>}
+            <div class="facts__row"><dt>File</dt><dd>{!file ? 'Web edition only' : file.exists ? `${file.format}, ${file.size}` : 'Not available'}</dd></div>
+          </dl>
+          {file?.exists && (
+            <div class="btn-row">
+              <Button href={fileUrl!} variant="ghost" external>View PDF<span class="visually-hidden"> (opens in a new tab)</span></Button>
+              <Button href={fileUrl!} variant="ghost" download>Download PDF<span class="visually-hidden">, {file.size}</span></Button>
+            </div>
+          )}
+        </aside>
+
+        <div class="detail__main">
+          <p class="detail__lead">{d.description}</p>
+          {item.body?.trim() && <Prose text={item.body} class="detail__prose" />}
+          {d.htmlPage && (
+            <p><Button href={d.htmlPage} variant="primary">Read the web edition</Button></p>
+          )}
+          {!file && <p class="notice" role="note">The original PDF is not published on this website.</p>}
+          {file && !file.exists && <p class="notice" role="note">The PDF for this document is not available at the moment.</p>}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="More documents." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="More documents"
+          items={[
+            ...others.map((o) => ({ title: o.data.title, text: kindLabel[o.data.kind], url: `/documents/${o.id}/` })),
+            { title: 'The document library', text: 'All official documents.', url: '/documents/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

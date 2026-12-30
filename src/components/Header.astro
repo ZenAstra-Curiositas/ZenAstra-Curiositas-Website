@@ -1,0 +1,60 @@
+---
+import Seal from './Seal.astro';
+import { site, navigation } from '../lib/data.ts';
+import { BASE, withBase } from '../lib/url.ts';
+
+const path = Astro.url.pathname.startsWith(BASE) ? '/' + Astro.url.pathname.slice(BASE.length) : Astro.url.pathname;
+// Founding documents and governance belong to "About"; the library of PDFs belongs to "Documents".
+const parent = (p: string) => (/^\/(declaration|charter|governance)\//.test(p) ? '/about/' : /^\/announcements\//.test(p) ? '/' : p);
+const here = parent(path);
+const isActive = (url: string) => (url === '/' ? here === '/' : here.startsWith(url));
+---
+<header class="site-header" data-header>
+  <div class="container">
+    <div class="nav-shell glass">
+      <a class="brand" href={withBase('/')} aria-label={`${site.name} ${site.shortName} — home`}>
+        <Seal size={44} class="brand__seal" eager />
+        <span class="brand__text">
+          <span class="brand__name">{site.name}</span>{' '}
+          <span class="brand__abbr">{site.shortName}</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          {navigation.items.map((item) => (
+            <li>
+              <a href={withBase(item.url)} aria-current={isActive(item.url) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-search-open aria-label="Search the website" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        </button>
+        <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path class="bar bar-1" d="M4 8h16" /><path class="bar bar-2" d="M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav glass glass--strong" id="mobile-nav" data-mobile-nav hidden>
+      <nav aria-label="Mobile">
+        <ol>
+          {navigation.items.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <a href={withBase(item.url)} aria-current={isActive(item.url) ? 'page' : undefined}>
+                <span class="mobile-nav__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </div>
+</header>

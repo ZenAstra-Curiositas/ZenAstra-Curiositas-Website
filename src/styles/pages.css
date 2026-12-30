@@ -1,0 +1,688 @@
+/* ZenAstra Curiositas — institutional pages (About, Team, Contact, founding documents).
+   Shares the homepage vocabulary: ruled lists instead of boxed cards, one hairline weight, Cormorant for
+   statements, Inter for facts. Nothing here is decorative; every rule exists to organise reading. */
+
+/* ---------------------------------------------------------------- Shared furniture */
+
+/* A ruled "at a glance" definition list. The label column is as wide as the longest label (subgrid), so a long label
+   can never run into its value; browsers without subgrid fall back to a fixed column. */
+.glance {
+  display: grid;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.glance__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+@supports (grid-template-columns: subgrid) {
+  .glance {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  .glance__row {
+    grid-template-columns: subgrid;
+  }
+}
+/* On a phone each label sits above its value, so a long label never squeezes the value into a narrow strip. */
+@media (max-width: 30rem) {
+  .glance,
+  .glance__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .glance__row {
+    row-gap: 0.35rem;
+  }
+}
+.glance dt {
+  padding-top: 0.25rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.glance dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--oxford);
+}
+
+.source-note {
+  margin: 1.25rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.subhead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--oxford);
+}
+.subhead__note {
+  margin: 0.4rem 0 1.25rem;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+
+/* Numbered, ruled list of sentences (educational objectives, membership). */
+.objectives {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.objectives li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1.15rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
+}
+.objectives li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.objectives__no {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--emerald);
+}
+
+/* Two-column ruled rows: a heading on the left, reading text on the right (About ledger, status notes). */
+.ledger,
+.notes {
+  margin: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.ledger__row,
+.notes__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(1.25rem, 5vw, 5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--line);
+}
+.ledger__title,
+.notes dt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--oxford);
+}
+.ledger__body,
+.notes dd {
+  max-width: var(--measure);
+  margin: 0;
+}
+.notes dd {
+  color: var(--ink-soft);
+}
+.notes dd p {
+  margin: 0 0 0.6rem;
+}
+.notes dd p:last-child {
+  margin-bottom: 0;
+}
+.ledger__body > :first-child {
+  margin-top: 0;
+}
+.ledger__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Ruled onward links at the foot of a page. */
+.related__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.related__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--oxford);
+  text-decoration: none;
+}
+.related__body {
+  display: grid;
+  gap: 0.2rem;
+}
+.related__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: 1.15;
+  transition: color var(--dur) var(--ease);
+}
+.related__text {
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.related__arrow {
+  flex: none;
+  color: var(--emerald);
+  transition: translate var(--dur) var(--ease);
+}
+.related__link:hover .related__title {
+  color: var(--emerald);
+}
+.related__link:hover .related__arrow {
+  translate: 4px 0;
+}
+
+/* ---------------------------------------------------------------- About */
+/* The three parts of the name, side by side, divided by hairlines. */
+.terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0 0 clamp(2rem, 4vw, 3.25rem);
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.term {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: 1.75rem clamp(1rem, 2.5vw, 2rem) 1.75rem;
+  border-left: 1px solid var(--line);
+}
+.term:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.term__word {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.6rem + 3.4vw, 4.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: var(--oxford);
+}
+.term__text {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Mission and vision, side by side on Oxford Blue. */
+.statements__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.statements__col {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-on-dark);
+}
+.statements .statements__label {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-dark-soft);
+}
+.statements__lead {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.15rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.005em;
+  color: var(--white);
+}
+
+/* The six values: a ruled grid, no boxes. */
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+.value {
+  padding: 1.75rem 1.5rem 2.25rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.value:nth-child(3n + 1) {
+  padding-left: 0;
+  border-left: 0;
+}
+.value__no {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--emerald);
+}
+.value__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+.value__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- Team */
+.roster-note {
+  max-width: 48rem;
+  padding-left: clamp(1.25rem, 3vw, 2.25rem);
+  border-left: 2px solid var(--emerald);
+}
+.roster-note__title {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-xl);
+}
+.roster-note__text {
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+.roster-note__label {
+  margin: 0 0 0.6rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.roster-note__checks {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-soft);
+}
+.roster-note__checks li {
+  margin-bottom: 0.3rem;
+}
+.roster-group + .roster-group {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.roster-group__title {
+  margin: 0 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--fs-xl);
+}
+
+/* ---------------------------------------------------------------- Responsive */
+@media (max-width: 960px) {
+  .statements__grid {
+    grid-template-columns: 1fr;
+  }
+  .ledger__row,
+  .notes__row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .value:nth-child(3n + 1) {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .value:nth-child(2n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .terms {
+    grid-template-columns: 1fr;
+  }
+  .term,
+  .term:first-child {
+    padding: 1.5rem 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 560px) {
+  .values {
+    grid-template-columns: 1fr;
+  }
+  .value:nth-child(n) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related__link:hover .related__arrow {
+    translate: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Founding documents (web editions) */
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.doc-body {
+  min-width: 0;
+  max-width: 44rem;
+  font-family: var(--font-doc);
+  line-height: 1.9;
+}
+.doc-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  max-height: calc(100vh - var(--header-h) - 3rem);
+  overflow-y: auto;
+}
+.doc-toc__summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  cursor: pointer;
+}
+.doc-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.doc-toc li {
+  border-bottom: 1px solid var(--line);
+}
+.doc-toc a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding-block: 0.4rem;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--oxford);
+  text-decoration: none;
+}
+.doc-toc a:hover {
+  color: var(--emerald);
+  text-decoration: underline;
+}
+.doc-toc__no {
+  flex: 0 0 2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--emerald);
+}
+.doc-updated {
+  margin: 0 0 1rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.doc-glance {
+  margin: 0 0 3rem;
+  font-family: var(--font-ui);
+  line-height: 1.6;
+}
+.doc-section .prose + .prose {
+  margin-top: 1em;
+}
+.doc-section {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+.doc-section + .doc-section {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+.doc-section h2 {
+  margin: 0 0 1.25rem;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+.doc-section__no {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.doc-mark {
+  margin-left: 0.15em;
+  font-family: var(--font-doc);
+  color: var(--emerald);
+}
+.doc-clause + .doc-clause {
+  margin-top: 2rem;
+}
+.doc-clause__title {
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  margin: 0 0 0.6rem;
+  font-family: var(--font-doc);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--oxford);
+}
+.doc-clause__no {
+  margin-right: 0.35rem;
+  color: var(--emerald);
+}
+.doc-clause__note {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.doc-intro {
+  margin-top: 0;
+}
+.doc-principles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-principles li + li {
+  margin-top: 1.5rem;
+}
+.doc-principles h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-doc);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--oxford);
+}
+.doc-principles__no {
+  color: var(--emerald);
+}
+.doc-principles p {
+  margin: 0;
+}
+.doc-offices {
+  margin: 1rem 0 0;
+  border-top: 1px solid var(--line-strong);
+}
+.doc-offices__row {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.doc-offices dt {
+  font-weight: 700;
+  color: var(--oxford);
+}
+.doc-offices dd {
+  margin: 0.25rem 0 0;
+}
+.doc-offices__holder {
+  display: block;
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  color: var(--emerald);
+}
+.doc-closing {
+  margin-top: 2rem;
+  font-weight: 700;
+  color: var(--oxford);
+}
+.signature {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-strong);
+  text-align: right;
+}
+.signature p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+.signature__label {
+  margin-bottom: 0.75rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oxford);
+}
+.signature__name {
+  font-weight: 700;
+  color: var(--oxford);
+}
+.signature__date {
+  margin-top: 1rem !important;
+}
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-text);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.doc-table th,
+.doc-table td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.doc-table thead th {
+  border-bottom-color: var(--line-strong);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+.doc-table tbody th {
+  font-weight: 500;
+  color: var(--oxford);
+}
+@media (max-width: 960px) {
+  .doc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doc-toc {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Governance: two-column lists and quoted clauses */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.ruled {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.ruled li {
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+}
+.quoted {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+.aside-note {
+  max-width: var(--measure);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+.clauses .clause + .clause {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.objectives + .clause__ref + .clauses {
+  margin-top: 2rem;
+}
+.clause__title {
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+  color: var(--oxford);
+}
+.clause__note {
+  margin: 0.6rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.clause__ref {
+  margin: 0.75rem 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.clause__ref a {
+  display: inline-block;
+  min-height: 32px;
+  padding-block: 0.25rem;
+}
+@media (max-width: 960px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.split__body > .prose + .prose {
+  margin-top: 1.5rem;
+}
+.quoted .statement p {
+  font-size: var(--fs-xl);
+}
+.aside-note .subhead {
+  margin-bottom: 0.75rem;
+}
+.subhead + .objectives {
+  margin-top: 1.25rem;
+}
+.split .section-intro + .facts {
+  margin-top: 1.75rem;
+}

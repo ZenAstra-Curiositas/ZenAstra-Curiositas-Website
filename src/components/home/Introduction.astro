@@ -1,0 +1,17 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Prose from '../Prose.astro';
+import Button from '../Button.astro';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'introduction' }> }
+const { section } = Astro.props;
+---
+<section class="section" aria-labelledby="intro-title">
+  <div class="container split">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} id="intro-title" />
+    <div class="split__body reveal">
+      <Prose text={section.body} class="prose--lead" />
+      {section.button && <Button href={section.button.url} variant="ghost">{section.button.label}</Button>}
+    </div>
+  </div>
+</section>

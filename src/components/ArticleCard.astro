@@ -1,0 +1,23 @@
+---
+import Img from './Img.astro';
+import CoverArt from './CoverArt.astro';
+import { withBase } from '../lib/url.ts';
+import { formatDate, isoDate } from '../lib/format.ts';
+import type { Article } from '../lib/content.ts';
+interface Props { item: Article; delay?: number }
+const { item, delay = 0 } = Astro.props;
+const d = item.data;
+---
+<article class="card article-card reveal" style={`--i:${delay}`} data-item data-category={d.category} data-type={d.type} data-title={d.title.toLowerCase()} data-date={isoDate(d.date)}
+  data-text={`${d.title} ${d.subtitle} ${d.author} ${d.excerpt} ${d.category} ${d.type}`.toLowerCase()}>
+  <div class="card__media">
+    {d.cover ? <Img src={d.cover} alt={d.coverAlt} /> : <CoverArt seed={d.title} />}
+  </div>
+  <div class="card__body">
+    <p class="card__meta"><span>{d.type}</span> · <span>{d.category}</span></p>
+    <h3 class="card__title"><a href={withBase(`/publications/${item.id}/`)}>{d.title}</a></h3>
+    {d.subtitle && <p class="card__subtitle">{d.subtitle}</p>}
+    {d.excerpt && <p class="card__text">{d.excerpt}</p>}
+    <p class="card__byline">{d.author} · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
+  </div>
+</article>

@@ -1,0 +1,14 @@
+{
+  "about": "Documents (PDF, office files, archives) that may be published, pinned by content: the build fails on any other file of these types, and on a changed one. Add an entry only after a person has checked every page. Entries under \"withheld\" are original documents that must never be published: the build fails if a copy turns up in content/, public/, src/ or dist/. They are identified by content only; where they are kept is private. To read a document page by page: node scripts/privacy-audit.mjs --inspect <file>.",
+  "documents": [],
+  "withheld": [
+    {
+      "sha256": "38ceaedbad5d4be5672b67fc67d413e5fd90e5c4408ddd277f56c2724515b321",
+      "note": "Original Founding Declaration. Owner decision of 28 December 2026: must not be published."
+    },
+    {
+      "sha256": "ded80aa8bc4f4a6b8d96657c4529ed20eaa12678287e67a46fcf4e299360c986",
+      "note": "Original Organizational Charter. Owner decision of 28 December 2026: must not be published."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# Governance page. Every statement here comes from the Organizational Charter (rev. 1.1.1) or the Founding Declaration.
+# Charter sections listed by id are quoted from content/pages/charter.yml, so they cannot drift from the Charter page.
+# Deliberately not stated here: details the Charter leaves open or does not define.
+seo:
+  title: Governance
+  description: How ZenAstra Curiositas is governed — its offices, how decisions are made, editorial and scientific responsibility, review, accountability and continuity, as set out in the Organizational Charter.
+intro: ZenAstra Curiositas is governed by its Organizational Charter. This page sets out what the Charter provides.
+nature: |
+  ZenAstra Curiositas is an independent, student-led international science media and education initiative. It is non-profit in purpose, works without external funding, and all of its work is voluntary.
+registration: |
+  ZAC is not yet legally registered as a non-profit organisation. Until legal registration, it operates under the governance of its Executive Board, with the advice of the general members.
+inPlace:
+  - Governance by the Executive Board, with the advice of the general members.
+  - A written Organizational Charter, revision 1.1.1.
+  - Voluntary work, with no external funding.
+later:
+  - Legal registration as a non-profit organisation.
+  - Grants, donations and sponsorships, which the Charter provides for only after registration.
+  - Initiatives shown on this website as proposed remain proposals until they are approved and begun.
+principleNumerals: [IV, III, VII]
+commitment:
+  quote: We shall endeavour to ensure that our activities remain aligned with our founding principles and that the initiative continues to serve its educational purpose with sincerity and accountability.
+  source: Founding Declaration, Our Commitment
+officeNote: |
+  The founding documents are signed by the Founder & President. The Charter's structure calls the office President, and some of its articles use the title "CEO"; those passages are reproduced as adopted and are under administrative review.
+decisions:
+  lead: Article VI of the Charter sets out who decides what.
+  sections: ["6.3"]
+  note: A † marks a provision under administrative review. It is reproduced as adopted.
+editorial:
+  lead: The Charter gives two offices particular responsibility for what ZAC publishes, and sets standards that all content must meet.
+  roles: [science-research-director, publication-director]
+  sections: ["7.3"]
+review:
+  lead: The Charter sets out how membership applications and changes to the Charter itself are handled. Content is reviewed against the publication standards above before it is published.
+  sections: ["5.2", "9.1", "9.2"]
+membership:
+  source: Organizational Charter, Article V
+  points:
+    - Membership is open to students who share a passion for science, media, education, or leadership and who meet the eligibility condition in Section 5.1 of the Charter.
+    - Members may participate in projects and content creation, attend meetings and events, propose ideas, and hold leadership roles based on performance and merit.
+    - Members contribute to projects, attend meetings regularly, respect other members and uphold ZAC's values.
+accountability:
+  source: Organizational Charter, Section 5.5
+  points:
+    - Discipline is fair, consistent, confidential, and educational.
+    - No member is removed without a review, except where immediate suspension is needed to protect members.
+    - A member may appeal a suspension or termination.
+    - Disciplinary records are kept confidential.
+continuity:
+  lead: The Charter provides for the organisation's finances, its intellectual property and what happens if it ceases to operate.
+  sections: ["8.1", "8.2", "10.1"]

@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Prose from '../components/Prose.astro';
+import Button from '../components/Button.astro';
+import PrincipleList from '../components/PrincipleList.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { about, identity, values, site } from '../lib/data.ts';
+import { getInstitution } from '../lib/institution.ts';
+
+const inst = await getInstitution();
+// "Establishment" is register-controlled (it reads "Planned…" until the date has passed and been confirmed), so it is never typed into the page content.
+const glance = [...about.facts, { label: 'Establishment', value: inst.establishment.short }];
+---
+<Base
+  title={about.seo.title}
+  description={about.seo.description}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: about.seo.title, description: about.seo.description }}
+>
+  <PageHero eyebrow="About" title={`About ${site.name}`} intro={site.descriptor} crumbs={[{ label: 'About' }]}>
+    <Button href="/declaration/" variant="primary">Read the Founding Declaration</Button>
+    <Button href="/charter/" variant="ghost">Organizational Charter</Button>
+  </PageHero>
+
+  <div class="numbered">
+    <section class="section" aria-labelledby="who-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Who we are" heading="An independent initiative, led by students." id="who-title" />
+          <dl class="glance reveal">
+            {glance.map((f) => (
+              <div class="glance__row">
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="split__body reveal">
+          <Prose text={about.intro} class="prose--lead" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="name-title">
+      <div class="container">
+        <SectionHead eyebrow="The name" heading="Zen. Astra. Curiositas." intro="Each part of the name has a meaning, set out in the Organizational Charter." id="name-title" />
+        <ol class="terms" aria-label="The three parts of the name">
+          {identity.meaning.parts.map((p, i) => (
+            <li class="term reveal" style={`--i:${i}`}>
+              <span class="term__word">{p.term}</span>
+              <span class="term__text">{p.text}</span>
+            </li>
+          ))}
+        </ol>
+        <blockquote class="statement reveal">
+          <p>{identity.meaning.combined}</p>
+        </blockquote>
+        <p class="source-note reveal">Source: {identity.meaning.source}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="purpose-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Founding purpose" heading="Why ZAC was founded." id="purpose-title" />
+          <Prose text={about.history} class="reveal" />
+        </div>
+        <div class="split__body">
+          <h3 class="subhead reveal">Educational objectives</h3>
+          <p class="subhead__note reveal">Four purposes, from {identity.purposes.source}.</p>
+          <ol class="objectives" aria-label="Educational objectives">
+            {identity.purposes.items.map((item, i) => (
+              <li class="reveal" style={`--i:${i}`}>
+                <span class="objectives__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark statements" aria-labelledby="statements-title">
+      <div class="container">
+        <SectionHead eyebrow="Mission and vision" heading="What ZAC does, and what it hopes for." id="statements-title" dark />
+        <div class="statements__grid">
+          <article class="statements__col reveal">
+            <h3 class="statements__label">Mission</h3>
+            <p class="statements__lead">{identity.mission.lead}</p>
+            <Prose text={identity.mission.body} class="prose--on-dark" />
+          </article>
+          <article class="statements__col reveal" style="--i:1">
+            <h3 class="statements__label">Vision</h3>
+            <p class="statements__lead">{identity.vision.lead}</p>
+            <Prose text={identity.vision.body} class="prose--on-dark" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="container principles-layout">
+        <div class="principles-layout__head">
+          <SectionHead
+            eyebrow="Founding principles"
+            heading="Seven principles."
+            intro="The identity, activities and institutional conduct of ZenAstra Curiositas are guided by these founding principles, set out in the Founding Declaration."
+            id="principles-title"
+          />
+          <Button href="/declaration/" variant="ghost" class="reveal">Read the Founding Declaration</Button>
+        </div>
+        <PrincipleList />
+      </div>
+    </section>
+
+    <section class="section section--tint" id="values" aria-labelledby="values-title">
+      <div class="container">
+        <SectionHead eyebrow="Values" heading="Six values." intro={`The organisation’s values, from the ${values.source}.`} id="values-title" />
+        <ol class="values" aria-label="The six values">
+          {values.items.map((v, i) => (
+            <li class="value reveal" style={`--i:${i % 3}`}>
+              <span class="value__no" aria-hidden="true">N° {String(i + 1).padStart(2, '0')}</span>
+              <h3 class="value__title">{v.title}</h3>
+              <p class="value__text">{v.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="stance-title">
+      <div class="container">
+        <SectionHead eyebrow="Independence and integrity" heading="How ZAC conducts itself." id="stance-title" />
+        <div class="ledger">
+          <article class="ledger__row reveal">
+            <h3 class="ledger__title">Independent and student-led</h3>
+            <Prose text={about.independence} class="ledger__body" />
+          </article>
+          <article class="ledger__row reveal">
+            <h3 class="ledger__title">Academic integrity</h3>
+            <Prose text={about.integrity} class="ledger__body" />
+          </article>
+          <article class="ledger__row reveal">
+            <h3 class="ledger__title">International outlook</h3>
+            <Prose text={about.outlook} class="ledger__body" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="commitment-title">
+      <div class="container split">
+        <SectionHead eyebrow="Our commitment" heading="The beginning of a continuing responsibility." id="commitment-title" />
+        <Prose text={identity.commitment.body} class="split__body reveal" />
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-title">
+      <div class="container">
+        <SectionHead eyebrow="Status" heading="Where ZAC stands today." intro="ZAC is plain about what it is, and what it is not yet." id="status-title" />
+        <dl class="notes">
+          <div class="notes__row reveal">
+            <dt>Establishment</dt>
+            <dd>
+              <p>{inst.establishment.label}.</p>
+              <p>ZAC is described as planned until that date has passed and its establishment has been confirmed.</p>
+            </dd>
+          </div>
+          <div class="notes__row reveal">
+            <dt>Legal status</dt>
+            <dd><p>{site.legalNotice}</p></dd>
+          </div>
+          <div class="notes__row reveal">
+            <dt>Independence</dt>
+            <dd><p>{site.affiliationNotice}</p></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Read the founding documents." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Continue reading"
+          items={[
+            { title: 'The Founding Declaration', text: 'The preamble, declaration, mission, vision, principles and commitment.', url: '/declaration/' },
+            { title: 'The Organizational Charter', text: 'Name, purpose, structure, membership, meetings and content standards.', url: '/charter/' },
+            { title: 'Governance', text: 'How ZAC is governed until it can be legally registered.', url: '/governance/' },
+            { title: 'Initiatives', text: 'The projects ZAC has proposed, each with its true status.', url: '/initiatives/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

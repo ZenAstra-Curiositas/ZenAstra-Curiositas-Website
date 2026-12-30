@@ -1,0 +1,19 @@
+# Contact details are NOT invented. The official address was approved by the owner on 28 December 2026.
+intro: We welcome enquiries from students, educators, writers, scientists and organisations who share our belief that knowledge should be open to every curious mind.
+# Contact is by email only (owner decision), so formEndpoint stays empty and the page shows the address. A form
+# service would be a new decision: it would also need the privacy page and the release tests to be updated.
+formEndpoint: ""
+enquiries:
+  - id: general
+    title: General enquiries
+    description: Questions about ZenAstra Curiositas, its aims, its documents or its work.
+    email: zenastracuriositas@gmail.com
+  - id: collaboration
+    title: Collaboration enquiries
+    description: Proposals to collaborate on educational, scientific or media projects.
+    email: zenastracuriositas@gmail.com
+  - id: publication
+    title: Publication enquiries
+    description: Questions about our publications, submissions, corrections and the media library.
+    email: zenastracuriositas@gmail.com
+note: ""

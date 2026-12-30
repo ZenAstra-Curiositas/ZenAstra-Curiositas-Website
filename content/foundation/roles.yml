@@ -1,0 +1,34 @@
+# Governance structure. Source: Organizational Charter, Article IV (Sections 4.1 and 4.2).
+# Responsibilities are the charter's own wording. No additional offices or powers are added.
+source: Organizational Charter, Article IV
+roles:
+  - slug: president
+    tier: office
+    title: President
+    abbreviation: ""
+    responsibilities: Overall vision, strategy, final decisions, external representation, partnerships, fundraising, legal readiness.
+  - slug: vice-president
+    tier: executive
+    title: Vice-President
+    abbreviation: VP
+    responsibilities: Operations, internal communications, Student Council leadership, day-to-day management, member engagement.
+  - slug: creative-director
+    tier: executive
+    title: Creative Director
+    abbreviation: CD
+    responsibilities: Branding, visual identity, design standards, logo development, magazine layout, video aesthetics.
+  - slug: science-research-director
+    tier: executive
+    title: Science & Research Director
+    abbreviation: SRD
+    responsibilities: Scientific accuracy, research quality, fact-checking, peer review, academic standards.
+  - slug: publication-director
+    tier: executive
+    title: Publication Director
+    abbreviation: PD
+    responsibilities: Video creation, editing, publishing, YouTube channel, visual content strategy, as well as magazine layout, content curation, publication, print/digital distribution.
+  - slug: general-members
+    tier: members
+    title: General Members
+    abbreviation: ""
+    responsibilities: All active members of ZenAstra Curiositas who contribute to content, attend meetings, and participate in projects.

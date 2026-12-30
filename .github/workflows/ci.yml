@@ -1,0 +1,111 @@
+name: CI
+
+# Verification only. This workflow never deploys, publishes, merges or writes to the repository.
+# Runs for pull requests, for pushes to `development`, and on demand.
+on:
+  push:
+    branches: [development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Build under a sub-path, the stricter case: it catches any hard-coded "/" link. The deployed base path is
+  # computed separately by deploy.yml (actions/configure-pages), so these values are for verification only.
+  SITE_URL: https://zenastra-curiositas.github.io
+  BASE_PATH: /ZenAstra-Curiositas-Website-
+  E2E_BASE_PATH: /ZenAstra-Curiositas-Website-
+  CI: 'true'
+
+jobs:
+  verify:
+    name: Lint, types, tests, build, browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out with full history (the secret scan reads every commit)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          check-latest: true # Astro needs a recent Node 22; do not settle for the runner's cached copy
+          cache: npm
+
+      # The privacy audit reads pictures and PDF pages with these; without them nothing can be confirmed as safe.
+      - name: Install the text-recognition tools (English and Bengali)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ben fonts-dejavu-core fonts-liberation
+
+      - name: Install dependencies (lockfile only)
+        run: npm ci
+
+      - name: Secrets and personal data in tracked files
+        run: npm run audit:secrets
+      - name: Secrets and personal data in the full history
+        run: node scripts/git-guard.mjs scan-history
+
+      - name: ESLint
+        run: npm run lint
+      - name: Prettier
+        run: npm run format:check
+      - name: Types and Astro diagnostics
+        run: npm run check && npx tsc --noEmit
+      - name: Unit tests
+        run: npm test
+      - name: Design rules (palette, fonts, motion, focus)
+        run: npm run design:lint
+
+      - name: Production build (content validation, build, privacy audit of the output)
+        run: npm run build
+
+      - name: Release gate (no open owner decision, nothing left unread)
+        run: node scripts/privacy-audit.mjs --dist --release
+
+      - name: Install the Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests (desktop, tablet, mobile)
+        run: npx playwright test --grep-invert @a11y
+      - name: Accessibility tests (axe-core)
+        run: npx playwright test --grep @a11y
+      - name: Lighthouse (performance 90, accessibility 95, best practices 95, SEO 95)
+        run: npm run lighthouse
+
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-reports
+          path: |
+            reports/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          check-latest: true # Astro needs a recent Node 22; do not settle for the runner's cached copy
+          cache: npm
+      - run: npm ci
+      - name: npm audit (any severity fails the job; Dependabot proposes the fixes)
+        run: npm run audit:deps

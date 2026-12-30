@@ -1,0 +1,33 @@
+---
+import Seal from '../Seal.astro';
+import CircleMotif from '../CircleMotif.astro';
+import EstablishmentChip from '../EstablishmentChip.astro';
+import Button from '../Button.astro';
+import { site } from '../../lib/data.ts';
+import { getInstitution } from '../../lib/institution.ts';
+import { mdInline } from '../../lib/markdown.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'hero' }> }
+const { section } = Astro.props;
+const inst = await getInstitution();
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {section.eyebrow && <p class="eyebrow reveal">{section.eyebrow}</p>}
+      <h1 id="hero-title" class="hero__title reveal" set:html={mdInline(section.heading)}></h1>
+      <p class="hero__sub reveal">{section.subheading}</p>
+      <p class="hero__lead reveal">{section.description}</p>
+      {section.showTagline && <p class="hero__tagline reveal"><span>{inst.tagline}</span></p>}
+      <div class="btn-row reveal">
+        {section.primaryButton && <Button href={section.primaryButton.url} variant="primary">{section.primaryButton.label}</Button>}
+        {section.secondaryButton && <Button href={section.secondaryButton.url} variant="glass">{section.secondaryButton.label}</Button>}
+      </div>
+    </div>
+    <div class="hero__seal reveal">
+      <CircleMotif class="hero__rings" />
+      <div class="hero__seal-core"><Seal size={460} alt={site.logoAlt} eager /></div>
+      <EstablishmentChip class="hero__chip" />
+    </div>
+  </div>
+</section>

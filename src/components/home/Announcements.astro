@@ -1,0 +1,21 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Button from '../Button.astro';
+import AnnouncementItem from '../AnnouncementItem.astro';
+import { getAnnouncements } from '../../lib/content.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'announcements' }> }
+const { section } = Astro.props;
+const items = (await getAnnouncements()).slice(0, section.limit);
+---
+{items.length > 0 && (
+  <section class="section section--tint" aria-labelledby="announcements-title">
+    <div class="container split">
+      <div>
+        <SectionHead eyebrow={section.eyebrow} heading={section.heading} intro={section.intro} id="announcements-title" />
+        {section.button && <p class="reveal"><Button href={section.button.url} variant="ghost">{section.button.label}</Button></p>}
+      </div>
+      <div class="announcements">{items.map((a, i) => <AnnouncementItem item={a} delay={i} />)}</div>
+    </div>
+  </section>
+)}

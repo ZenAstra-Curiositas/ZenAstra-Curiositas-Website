@@ -1,0 +1,104 @@
+---
+import '../styles/index.css';
+import { createHash } from 'node:crypto';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import { contact, site } from '../lib/data.ts';
+import { absoluteUrl, withBase } from '../lib/url.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+}
+const { title, description = site.description, image, type = 'website', noindex = false, jsonLd, bodyClass = '' } = Astro.props;
+
+const pageTitle = title ? site.seo.titleTemplate.replace('%s', title) : site.seo.defaultTitle;
+const canonical = absoluteUrl(Astro.url.pathname, Astro.site);
+const ogImage = absoluteUrl(image ?? '/og-default.png', Astro.site);
+
+// The one inline script (adds the "js" class so reveal animations never hide content without JS).
+// It is allowed by hash, so the Content-Security-Policy can forbid every other inline script.
+const boot = `document.documentElement.classList.add('js')`;
+const bootHash = createHash('sha256').update(boot).digest('base64');
+// The form service is allowed only while a form is actually configured (content/settings/contact.yml).
+const formService = contact.formEndpoint ? ' https://formspree.io' : '';
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${bootHash}'`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
+  `connect-src 'self'${formService}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  `form-action 'self'${formService}`,
+].join('; ');
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  alternateName: site.shortName,
+  description: site.description,
+  url: absoluteUrl('/', Astro.site),
+  logo: absoluteUrl('/icon-512.png', Astro.site),
+  // Deliberately no foundingDate, legal/non-profit status or sameAs: none is verified.
+};
+const graph = [organisation, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+const safeJson = (o: unknown) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#002147" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase('/favicon-16.png')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+    <script is:inline set:html={boot}></script>
+    <script type="application/ld+json" set:html={safeJson(graph)} />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <SearchDialog />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

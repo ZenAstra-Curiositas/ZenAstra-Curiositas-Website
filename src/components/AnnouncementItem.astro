@@ -1,0 +1,15 @@
+---
+import { withBase } from '../lib/url.ts';
+import { formatDate, isoDate } from '../lib/format.ts';
+import type { Announcement } from '../lib/content.ts';
+interface Props { item: Announcement; delay?: number }
+const { item, delay = 0 } = Astro.props;
+const d = item.data;
+---
+<article class="announcement reveal" style={`--i:${delay}`}>
+  <time class="announcement__date" datetime={isoDate(d.date)}>{formatDate(d.date)}</time>
+  <div>
+    <h3 class="announcement__title"><a href={withBase(`/announcements/${item.id}/`)}>{d.title}</a></h3>
+    <p class="announcement__text">{d.summary}</p>
+  </div>
+</article>

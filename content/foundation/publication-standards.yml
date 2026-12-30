@@ -1,0 +1,12 @@
+# Publication policy. Source: Organizational Charter, Article VII (Sections 7.1 and 7.2) and Founding Declaration, Principle III.
+source: Organizational Charter, Article VII
+contentTypes:
+  - { title: Magazines, cadence: Quarterly, area: publications }
+  - { title: Videos, cadence: Quarterly, area: media }
+  - { title: Other media, cadence: "As approved by the organisation" }
+standards:
+  - { title: Scientific accuracy, text: All published material must be scientifically accurate. }
+  - { title: Accessible to students, text: All published material must be accessible to a student audience. }
+  - { title: Academic integrity, text: "Work is produced with intellectual honesty, factual accuracy and the ethical communication of scientific knowledge (Founding Principle III)." }
+  - { title: Scientific review, text: All published material must pass review by the organisation's authorised scientific reviewer before publication. }
+  - { title: Consistent with ZAC's values, text: "All published material must uphold the values of the organisation: curiosity, excellence, collaboration, integrity, impact and community." }

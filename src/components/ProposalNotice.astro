@@ -1,0 +1,13 @@
+---
+/** Shown on every initiative that is not yet completed, so a proposal can never read as a result. */
+interface Props { status: string }
+const { status } = Astro.props;
+const notes: Record<string, string> = {
+  proposed: 'This initiative is a proposal. It has not been started, completed, reviewed or published, and nothing on this page is a research finding.',
+  'under-development': 'This initiative is under development. It is not yet complete, and nothing on this page is a published result.',
+  ongoing: 'This initiative is ongoing. Its work is in progress and has not yet been completed.',
+};
+---
+{notes[status] && (
+  <aside class="notice" role="note"><strong>Status: {status.replace('-', ' ')}.</strong> {notes[status]}</aside>
+)}

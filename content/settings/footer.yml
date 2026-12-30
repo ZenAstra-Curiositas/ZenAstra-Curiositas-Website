@@ -1,0 +1,19 @@
+columns:
+  - title: The Institution
+    links:
+      - { label: About ZAC, url: /about/ }
+      - { label: The Founding Declaration, url: /declaration/ }
+      - { label: Organizational Charter, url: /charter/ }
+      - { label: Governance, url: /governance/ }
+  - title: Explore
+    links:
+      - { label: Initiatives, url: /initiatives/ }
+      - { label: Publications, url: /publications/ }
+      - { label: Media Library, url: /media/ }
+      - { label: Announcements, url: /announcements/ }
+  - title: Connect
+    links:
+      - { label: Our Team, url: /team/ }
+      - { label: Documents, url: /documents/ }
+      - { label: Contact, url: /contact/ }
+      - { label: Privacy Notice, url: /privacy/ }

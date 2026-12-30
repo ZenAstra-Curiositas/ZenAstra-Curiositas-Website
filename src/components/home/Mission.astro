@@ -1,0 +1,23 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Prose from '../Prose.astro';
+import { identity } from '../../lib/data.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'mission' }> }
+const { section } = Astro.props;
+const m = identity.mission;
+---
+<section class="section section--tint" aria-labelledby="mission-title">
+  <div class="container">
+    <SectionHead eyebrow={section.eyebrow} heading={section.heading} id="mission-title" />
+    <div class="mission">
+      <blockquote class="statement reveal"><p>{m.lead}</p></blockquote>
+      <div class="mission__side">
+        <Prose text={m.body} class="reveal" />
+        <ul class="emphasis" aria-label="Areas of emphasis">
+          {m.emphasis.map((e, i) => (<li class="reveal" style={`--i:${i}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{e}</li>))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

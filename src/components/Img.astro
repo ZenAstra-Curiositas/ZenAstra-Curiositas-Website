@@ -1,0 +1,22 @@
+---
+/** Responsive CMS image. Uploaded images are optimised by Astro; external URLs are passed through. */
+import { Image } from 'astro:assets';
+import { resolveImage } from '../lib/images.ts';
+
+interface Props {
+  src: string;
+  alt?: string;
+  widths?: number[];
+  sizes?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+}
+const { src, alt = '', widths = [400, 720, 1100], sizes = '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', class: cls = '', loading = 'lazy' } = Astro.props;
+const img = resolveImage(src);
+---
+{img?.kind === 'asset' && (
+  <Image src={img.meta} alt={alt} widths={widths} sizes={sizes} loading={loading} decoding="async" class:list={['fade-img', cls]} data-fade />
+)}
+{img?.kind === 'url' && (
+  <img src={img.src} alt={alt} loading={loading} decoding="async" referrerpolicy="no-referrer" class:list={['fade-img', cls]} data-fade />
+)}

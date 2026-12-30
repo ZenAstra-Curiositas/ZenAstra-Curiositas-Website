@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Img from '../../components/Img.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getVideos } from '../../lib/content.ts';
+import { videoMeta } from '../../lib/media.ts';
+import { formatDate, isoDate } from '../../lib/format.ts';
+
+export const getStaticPaths = (async () => {
+  const all = await getVideos();
+  return all.map((item) => ({
+    params: { id: item.id },
+    props: { item, related: all.filter((v) => v.id !== item.id && v.data.category === item.data.category).slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { item, related } = Astro.props;
+const d = item.data;
+const m = videoMeta(item);
+const provider = m.parsed.provider === 'youtube' ? 'YouTube' : m.parsed.provider === 'vimeo' ? 'Vimeo' : m.host;
+const paragraphs = d.description.split(/\n\s*\n/).filter(Boolean);
+---
+<Base title={d.title} description={paragraphs[0] ?? d.title}>
+  <PageHero size="compact" eyebrow={d.category} title={d.title} crumbs={[{ label: 'Media', url: '/media/' }, { label: d.title }]} />
+
+  <div class="numbered">
+    <section class="section" aria-label="Video">
+      <div class="container detail">
+        <aside class="detail__aside" aria-label="Video details">
+          <dl class="facts">
+            <div class="facts__row"><dt>Published</dt><dd><time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></dd></div>
+            <div class="facts__row"><dt>Subject</dt><dd>{d.category}</dd></div>
+            {d.duration && <div class="facts__row"><dt>Length</dt><dd>{d.duration}</dd></div>}
+            {d.team && <div class="facts__row"><dt>Production</dt><dd>{d.team}</dd></div>}
+          </dl>
+        </aside>
+
+        <div class="detail__main">
+          <figure class="video-player">
+            <div class="video-player__stage" data-video data-title={d.title}>
+              {m.thumb ? (
+                <Img src={m.thumb} alt={d.thumbnailAlt || ''} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 44rem, 100vw" loading="eager" />
+              ) : (
+                <CoverArt seed={d.title} />
+              )}
+              {m.embed && (
+                <button type="button" class="video-player__play glass glass--pill" data-video-play data-embed={m.embed}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9 6.8v10.4a.6.6 0 0 0 .92.5l8.2-5.2a.6.6 0 0 0 0-1L9.92 6.3A.6.6 0 0 0 9 6.8Z" /></svg>
+                  <span>Play video</span>
+                </button>
+              )}
+            </div>
+            <figcaption class="video-player__caption">
+              {m.embed && `Pressing play loads the video from ${provider}; nothing is requested from them before that. `}
+              <a href={m.parsed.url} target="_blank" rel="noopener noreferrer">Watch on {provider}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </figcaption>
+          </figure>
+          <div class="prose detail__prose">
+            {paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading={related.length ? 'Watch next.' : 'More from ZAC.'} id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Watch next"
+          items={[
+            ...related.map((r) => ({ title: r.data.title, text: r.data.category, url: `/media/${r.id}/` })),
+            { title: 'All videos', text: 'The media library.', url: '/media/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,15 @@
+---
+import { withBase } from '../lib/url.ts';
+---
+<dialog class="search glass glass--strong" id="site-search" aria-labelledby="search-title" data-search-dialog data-index={withBase('/search-index.json')}>
+  <form method="dialog" class="search__close-form"><button class="icon-btn" aria-label="Close search">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+  </button></form>
+  <h2 id="search-title" class="search__title">Search ZenAstra Curiositas</h2>
+  <label class="visually-hidden" for="site-search-input">Search the website</label>
+  <input id="site-search-input" class="search__input" type="search" placeholder="Search pages, initiatives, publications, videos…" autocomplete="off" spellcheck="false" aria-describedby="search-hint" data-search-input />
+  <p class="search__hint" id="search-hint">Type at least two letters. ↑ and ↓ move between results, Enter opens one and Esc closes.</p>
+  <div class="search__status visually-hidden" role="status" aria-live="polite" data-search-status></div>
+  <p class="search__message" data-search-message hidden></p>
+  <ul class="search__results" aria-label="Search results" data-search-results></ul>
+</dialog>

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ContactForm from '../components/ContactForm.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { contact, social } from '../lib/data.ts';
+
+// The form is offered only when a real delivery endpoint is configured; otherwise the page says so plainly.
+const formOpen = Boolean(contact.formEndpoint);
+const email = contact.enquiries.find((e) => e.email)?.email;
+---
+<Base title="Contact" description={contact.intro}>
+  <PageHero eyebrow="Contact" title="Contact ZAC." intro={contact.intro} crumbs={[{ label: 'Contact' }]} />
+
+  <div class="numbered">
+    <section class="section" aria-labelledby="enquiries-title">
+      <div class="container split">
+        <div>
+          <SectionHead eyebrow="Enquiries" heading="What to write about." id="enquiries-title" />
+          <dl class="facts contact__kinds">
+            {contact.enquiries.map((e) => (
+              <div class="facts__row">
+                <dt>{e.title}</dt>
+                <dd>
+                  <span class="contact__desc">{e.description}</span>{' '}
+                  {e.email && <a class="contact__email" href={`mailto:${e.email}`}>{e.email}</a>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {contact.note && <p class="source-note">{contact.note}</p>}
+        </div>
+
+        <div class="split__body">
+          {formOpen ? (
+            <ContactForm endpoint={contact.formEndpoint} enquiries={contact.enquiries} />
+          ) : (
+            <div class="notice contact__closed">
+              {email ? (
+                <Fragment>
+                  <h2 class="contact__closed-title">Write to ZAC by email.</h2>
+                  <p>The official address is <a class="contact__email" href={`mailto:${email}`}>{email}</a>.</p>
+                  <p>There is no contact form, so messages are sent from your own email program. If you are a young person, ask a parent, guardian or teacher before writing to anyone online.</p>
+                </Fragment>
+              ) : (
+                <Fragment>
+                  <h2 class="contact__closed-title">The enquiry form is not yet open.</h2>
+                  <p>Messages cannot be sent through this website at the moment: a form service has not been set up, and no public email address has been published.</p>
+                  <p>This page will change when ZAC opens a way to write to it here.</p>
+                </Fragment>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="official-title">
+      <div class="container split">
+        <SectionHead eyebrow="Official channels" heading="Where ZAC speaks." id="official-title" />
+        <div class="split__body">
+          {social.links.length > 0 ? (
+            <ul class="sources">
+              {social.links.map((l) => (
+                <li><a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              ))}
+            </ul>
+          ) : (
+            <p>ZAC has not published any official social media accounts. Please be cautious of any account that claims to speak for it.</p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Related pages"
+          items={[
+            { title: 'Privacy notice', text: 'What this website collects, and what it does not.', url: '/privacy/' },
+            { title: 'Documents', text: 'The founding documents and their web editions.', url: '/documents/' },
+            { title: 'Initiatives', text: 'Proposed projects and their true status.', url: '/initiatives/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Prose from '../components/Prose.astro';
+import DocToc from '../components/DocToc.astro';
+import ReviewMark from '../components/ReviewMark.astro';
+import SectionHead from '../components/SectionHead.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import { charter, roles, site } from '../lib/data.ts';
+import { getDocuments } from '../lib/content.ts';
+import { holdersOf } from '../lib/institution.ts';
+import { publicFile } from '../lib/files.ts';
+import { withBase } from '../lib/url.ts';
+
+const entry = (await getDocuments()).find((d) => d.id === charter.documentSlug);
+const pdfPath = entry?.data.file; // left out while the original is not published
+const file = pdfPath ? publicFile(pdfPath) : undefined;
+const fileUrl = pdfPath && file?.exists ? withBase(pdfPath) : undefined;
+const adopted = entry?.data.verified ? entry.data.dateValue : '';
+
+const articleId = (n: string) => `article-${n.toLowerCase()}`;
+const toc = [
+  { id: 'preamble', label: 'Preamble' },
+  ...charter.articles.map((a) => ({ id: articleId(a.number), label: a.title, no: a.number })),
+  { id: 'appendix-a', label: 'Appendix A: Current leadership' },
+  { id: 'appendix-b', label: 'Appendix B: Meeting schedule' },
+];
+
+// The offices of §4.1, in the charter's own words. Names appear only for profiles that pass the privacy gate.
+const offices = await Promise.all(
+  roles.roles.filter((r) => r.tier !== 'members').map(async (r) => ({ ...r, holders: await holdersOf(r.slug) })),
+);
+---
+<Base title={charter.seo.title} description={charter.seo.description} type="article">
+  <PageHero
+    eyebrow="Founding document"
+    title="Organizational Charter."
+    intro={`Revision ${charter.revision}${adopted ? `, adopted ${adopted}` : ''}. The charter of ZenAstra Curiositas, set out as a web page.`}
+    crumbs={[{ label: 'About', url: '/about/' }, { label: 'Organizational Charter' }]}
+  >
+    {fileUrl && <Button href={fileUrl} variant="ghost" external>View PDF<span class="visually-hidden"> (opens in a new tab)</span></Button>}
+    {fileUrl && <Button href={fileUrl} variant="ghost" download>Download PDF<span class="visually-hidden">, {file!.size}</span></Button>}
+  </PageHero>
+
+  <section class="section" aria-label="Text of the Charter">
+    <div class="container doc-layout">
+      <DocToc items={toc} />
+      <article class="doc-body">
+        <div class="notice" role="note">
+          <p>
+            This web edition leaves out details about members that appear in the original: the list of office holders
+            in Appendix A, part of one sentence in § 3.1 and one condition of eligibility in § 5.1.
+            {fileUrl ? 'The PDF is the document as adopted.' : 'The original PDF is not published on this website.'}
+          </p>
+          <p><span aria-hidden="true">†</span> marks a provision under administrative review. It is reproduced as adopted.</p>
+        </div>
+
+        <section class="doc-section" id="preamble" aria-labelledby="h-preamble">
+          <h2 id="h-preamble">Preamble</h2>
+          <Prose text={charter.preamble} variant="doc" />
+        </section>
+
+        {charter.articles.map((a) => {
+          // An article with one unnumbered section (XI, Adoption) is printed without a section heading.
+          const single = a.sections.length === 1 && !a.sections[0].id.includes('.');
+          return (
+            <section class="doc-section" id={articleId(a.number)} aria-labelledby={`h-${articleId(a.number)}`}>
+              <p class="doc-section__no">Article {a.number}</p>
+              <h2 id={`h-${articleId(a.number)}`}>{a.title}{single && a.sections[0].review && <ReviewMark />}</h2>
+              {a.sections.map((s) => (
+                <div class="doc-clause">
+                  {!single && (
+                    <h3 class="doc-clause__title" id={`section-${s.id.replace('.', '-')}`}>
+                      <span class="doc-clause__no">§ {s.id}</span> {s.heading}{s.review && <ReviewMark />}
+                    </h3>
+                  )}
+                  {s.body && <Prose text={s.body} variant="doc" />}
+                  {s.special === 'roles' && (
+                    <dl class="doc-offices">
+                      {offices.map((o) => (
+                        <div class="doc-offices__row">
+                          <dt>{o.title}{o.abbreviation && ` (${o.abbreviation})`}</dt>
+                          <dd>
+                            {o.responsibilities}
+                            {o.holders.length > 0 && <span class="doc-offices__holder">{o.holders.join(' · ')}</span>}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                  {s.note && <p class="doc-clause__note">{s.note}</p>}
+                </div>
+              ))}
+              {single && site.founder.showOnDocuments && (
+                <div class="signature">
+                  <p class="signature__name">{site.founder.name}</p>
+                  <p>{site.founder.title},</p>
+                  <p>{site.name}</p>
+                </div>
+              )}
+            </section>
+          );
+        })}
+
+        <section class="doc-section" id="appendix-a" aria-labelledby="h-appendix-a">
+          <p class="doc-section__no">Appendix A</p>
+          <h2 id="h-appendix-a">Current leadership</h2>
+          <p>
+            Not reproduced here, because it lists office holders by name. People are introduced on the{' '}
+            <a href={withBase('/team/')}>Team page</a> only once each has given consent.
+          </p>
+        </section>
+
+        <section class="doc-section" id="appendix-b" aria-labelledby="h-appendix-b">
+          <p class="doc-section__no">Appendix B</p>
+          <h2 id="h-appendix-b">Meeting schedule{charter.appendixB.review && <ReviewMark />}</h2>
+          <table class="doc-table">
+            <caption class="visually-hidden">Meeting schedule, Appendix B of the Charter</caption>
+            <thead>
+              <tr><th scope="col">Meeting</th><th scope="col">Frequency</th><th scope="col">Day</th></tr>
+            </thead>
+            <tbody>
+              {charter.appendixB.rows.map((r) => (
+                <tr><th scope="row">{r.meeting}</th><td>{r.frequency}</td><td>{r.day}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="continue-title">
+    <div class="container">
+      <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+      <RelatedLinks
+        items={[
+          { title: 'The Founding Declaration', text: 'The founding statement, set out in full.', url: '/declaration/' },
+          { title: 'Governance', text: 'The structure and rules, summarised.', url: '/governance/' },
+          { title: 'Documents', text: 'The document library.', url: '/documents/' },
+          { title: 'Our Team', text: 'The offices and who may be introduced.', url: '/team/' },
+        ]}
+      />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Img from './Img.astro';
+import Prose from './Prose.astro';
+import type { Member } from '../lib/content.ts';
+interface Props { item: Member; delay?: number }
+const { item, delay = 0 } = Astro.props;
+const d = item.data;
+const initials = d.name.split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+---
+<article class="card team-card reveal" style={`--i:${delay}`}>
+  <div class="team-card__photo">
+    {d.photo ? <Img src={d.photo} alt={d.photoAlt || `Portrait of ${d.name}`} widths={[240, 480, 720]} sizes="(min-width: 640px) 33vw, 100vw" /> : <span class="team-card__initials" aria-hidden="true">{initials}</span>}
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">{d.name}</h3>
+    <p class="card__meta">{d.position}</p>
+    {item.body?.trim() && <Prose text={item.body} class="team-card__bio" />}
+    {d.interests.length > 0 && (<><p class="label">Areas of interest</p><ul class="tags">{d.interests.map((t) => <li>{t}</li>)}</ul></>)}
+    {d.contributions.length > 0 && (<><p class="label">Contributions</p><ul class="plain-list">{d.contributions.map((t) => <li>{t}</li>)}</ul></>)}
+    {d.social.length > 0 && (<p class="team-card__links">{d.social.map((l) => <a href={l.url} rel="noopener noreferrer" target="_blank">{l.label}</a>)}</p>)}
+  </div>
+</article>

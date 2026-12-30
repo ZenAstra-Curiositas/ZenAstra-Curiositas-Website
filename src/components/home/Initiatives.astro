@@ -1,0 +1,21 @@
+---
+import SectionHead from '../SectionHead.astro';
+import Button from '../Button.astro';
+import InitiativeCard from '../InitiativeCard.astro';
+import { getInitiatives } from '../../lib/content.ts';
+import type { HomeSection } from '../../lib/schemas.ts';
+interface Props { section: Extract<HomeSection, { type: 'initiatives' }> }
+const { section } = Astro.props;
+const all = await getInitiatives();
+const featured = all.filter((i) => i.data.featured && i.data.status !== 'archived');
+const items = (featured.length ? featured : all.filter((i) => i.data.status !== 'archived')).slice(0, section.limit);
+---
+{items.length > 0 && (
+  <section class="section" aria-labelledby="initiatives-title">
+    <div class="container">
+      <SectionHead eyebrow={section.eyebrow} heading={section.heading} intro={section.intro} id="initiatives-title" />
+      <div class="feature-list">{items.map((it, i) => <InitiativeCard item={it} delay={i} />)}</div>
+      {section.button && <p class="section-cta reveal"><Button href={section.button.url} variant="ghost">{section.button.label}</Button></p>}
+    </div>
+  </section>
+)}

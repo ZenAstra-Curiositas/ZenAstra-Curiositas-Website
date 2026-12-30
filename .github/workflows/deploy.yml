@@ -1,0 +1,156 @@
+name: Deploy to GitHub Pages
+
+# MANUAL BY DEFAULT. Publishing the website is the owner's decision.
+#   * Run it yourself: Actions tab -> "Deploy to GitHub Pages" -> "Run workflow" (branch: main).
+#   * Or opt in to automatic deployment by creating the repository VARIABLE  ZAC_AUTO_DEPLOY = true
+#     (Settings -> Secrets and variables -> Actions -> Variables). Until then a push to main does NOT deploy.
+# It never runs for `development`, pull requests or Dependabot, and it cannot deploy from any other branch.
+# One-time setup: Settings -> Pages -> Source: "GitHub Actions". Optionally add required reviewers to the
+# "github-pages" environment (Settings -> Environments) for a second approval before every deployment.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ZAC_AUTO_DEPLOY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the site address and base path
+    outputs:
+      home_sha256: ${{ steps.home.outputs.sha256 }}
+    steps:
+      - name: Check out with full history (the secret scan reads every commit)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          check-latest: true # Astro needs a recent Node 22; do not settle for the runner's cached copy
+          cache: npm
+
+      - name: Read the Pages origin and base path
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # The privacy audit reads pictures and PDF pages with these; without them nothing can be confirmed as safe.
+      - name: Install the text-recognition tools (English and Bengali)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ben fonts-dejavu-core fonts-liberation
+
+      - run: npm ci
+
+      - name: Dependency audit
+        run: npm run audit:deps
+
+      - name: Refuse to publish secrets or personal data
+        run: |
+          npm run audit:secrets
+          node scripts/git-guard.mjs scan-history
+
+      - name: Lint, types and unit tests
+        run: |
+          npm run lint
+          npm run check
+          npm test
+
+      - name: Build (content validation, build, privacy audit of the output)
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Release gate (no open owner decision, nothing left unread)
+        run: node scripts/privacy-audit.mjs --dist --release
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+
+      - name: Fingerprint the home page, so the published site can be matched to this build
+        id: home
+        run: echo "sha256=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Package the site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # A real browser visits the published address. This job changes nothing.
+  verify:
+    name: Check the published website
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      CI: 'true'
+      E2E_BASE_URL: ${{ needs.deploy.outputs.page_url }}
+    steps:
+      - name: Check out the tests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          check-latest: true # Astro needs a recent Node 22; do not settle for the runner's cached copy
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Wait until the published home page is the one just built
+        env:
+          EXPECTED: ${{ needs.build.outputs.home_sha256 }}
+        run: |
+          for attempt in $(seq 1 60); do
+            served=$(curl -fsSL "${E2E_BASE_URL%/}/" | sha256sum | cut -d' ' -f1) && [ "$served" = "$EXPECTED" ] && exit 0
+            echo "attempt $attempt: the new version is not served yet"
+            sleep 10
+          done
+          echo "::error::The published home page does not match this build"
+          exit 1
+
+      - name: Read the published sitemap
+        run: |
+          mkdir -p dist
+          curl -fsSL "${E2E_BASE_URL%/}/sitemap-0.xml" -o dist/sitemap-0.xml
+
+      - name: Browser and accessibility checks on the published site
+        run: npx playwright test

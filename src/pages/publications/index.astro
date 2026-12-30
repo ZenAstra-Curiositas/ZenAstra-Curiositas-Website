@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ListFilters from '../../components/ListFilters.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { getArticles } from '../../lib/content.ts';
+import { standards, taxonomies } from '../../lib/data.ts';
+
+const items = await getArticles();
+// Filter options only ever list values that actually occur, in the order the taxonomy gives them.
+const used = (values: string[]) => [...new Set(values)];
+const categories = used(items.map((a) => a.data.category)).sort(
+  (a, b) => taxonomies.articleCategories.indexOf(a) - taxonomies.articleCategories.indexOf(b),
+);
+const types = used(items.map((a) => a.data.type)).sort();
+const planned = standards.contentTypes.filter((c) => c.area !== 'media');
+const intro = items.length
+  ? 'Scientific articles, explainers and magazine issues published by ZAC.'
+  : 'ZAC has not published any work yet. This is where its scientific articles, explainers and magazine issues will appear, each only after scientific review.';
+const filterable = items.length > 1;
+---
+<Base title="Publications" description={intro}>
+  <PageHero eyebrow="Publications" title="ZAC publications." intro={intro} crumbs={[{ label: 'Publications' }]} />
+
+  <div class="numbered">
+    <section class="section" aria-labelledby="library-title" data-filter-root={filterable ? '' : undefined} data-noun="publication">
+      <div class="container">
+        <SectionHead eyebrow="Library" heading={items.length ? 'Published work.' : 'Nothing published yet.'} id="library-title" />
+        {items.length === 0 ? (
+          <EmptyState title="The library is empty." text="Publications appear here only once they have been published. Nothing on this page is a placeholder for work that does not exist." />
+        ) : (
+          <Fragment>
+            {filterable && (
+              <ListFilters
+                noun="publication"
+                groups={[
+                  { key: 'category', label: 'Subject', all: 'All subjects', options: categories },
+                  { key: 'type', label: 'Type', all: 'All types', options: types },
+                ]}
+              />
+            )}
+            <div class="card-grid">
+              {items.map((a, i) => <ArticleCard item={a} delay={i} />)}
+            </div>
+            <div data-filter-empty hidden>
+              <EmptyState title="No publications match those filters." text="Try a different search, or clear the filters." />
+            </div>
+          </Fragment>
+        )}
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="planned-title">
+      <div class="container split">
+        <SectionHead
+          eyebrow="Planned formats"
+          heading="What ZAC plans to publish."
+          intro={items.length ? `As set out in the ${standards.source}.` : `As set out in the ${standards.source}. These are plans: none has been published yet.`}
+          id="planned-title"
+        />
+        <dl class="facts split__body">
+          {planned.map((c) => (
+            <div class="facts__row">
+              <dt>{c.title}</dt>
+              <dd>Planned: {c.cadence.toLowerCase()}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="standards" aria-labelledby="standards-title">
+      <div class="container">
+        <SectionHead eyebrow="Standards" heading="Before anything is published." intro={`The publication standards, from the ${standards.source} and the Founding Declaration.`} id="standards-title" />
+        <div class="ledger">
+          {standards.standards.map((s) => (
+            <div class="ledger__row reveal">
+              <h3 class="ledger__title">{s.title}</h3>
+              <p class="ledger__body">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="continue-title">
+      <div class="container">
+        <SectionHead eyebrow="Continue" heading="Related pages." id="continue-title" numbered={false} />
+        <RelatedLinks
+          label="Related pages"
+          items={[
+            { title: 'Media', text: 'Educational videos and productions.', url: '/media/' },
+            { title: 'Initiatives', text: 'Projects, each with its true status.', url: '/initiatives/' },
+            { title: 'Contact', text: 'Publication enquiries and corrections.', url: '/contact/' },
+          ]}
+        />
+      </div>
+    </section>
+  </div>
+</Base>

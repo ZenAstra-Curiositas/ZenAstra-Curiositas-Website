@@ -1,0 +1,6 @@
+---
+import { initiativeStatusLabel } from '../lib/content.ts';
+interface Props { status: string; class?: string }
+const { status, class: cls = '' } = Astro.props;
+---
+<span class:list={['badge', `badge--${status}`, cls]}>{initiativeStatusLabel[status] ?? status}</span>

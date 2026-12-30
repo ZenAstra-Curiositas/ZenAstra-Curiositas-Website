@@ -1,0 +1,28 @@
+---
+import Img from './Img.astro';
+import CoverArt from './CoverArt.astro';
+import { withBase } from '../lib/url.ts';
+import { formatDate, isoDate } from '../lib/format.ts';
+import { videoMeta } from '../lib/media.ts';
+import type { Video } from '../lib/content.ts';
+interface Props { item: Video; delay?: number; large?: boolean }
+const { item, delay = 0, large = false } = Astro.props;
+const d = item.data;
+const m = videoMeta(item);
+---
+<article class:list={['card', 'video-card', 'reveal', { 'video-card--large': large }]} style={`--i:${delay}`} data-item data-category={d.category} data-title={d.title.toLowerCase()} data-date={isoDate(d.date)} data-order={d.order}
+  data-text={`${d.title} ${d.description} ${d.team} ${d.category}`.toLowerCase()}>
+  <div class="card__media video-card__media">
+    {m.thumb ? <Img src={m.thumb} alt={d.thumbnailAlt || `Thumbnail for “${d.title}”`} sizes={large ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'} /> : <CoverArt seed={d.title} />}
+    <span class="video-card__play glass glass--pill" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 6.8v10.4a.6.6 0 0 0 .92.5l8.2-5.2a.6.6 0 0 0 0-1L9.92 6.3A.6.6 0 0 0 9 6.8Z" /></svg>
+    </span>
+    {d.duration && <span class="video-card__duration">{d.duration}</span>}
+  </div>
+  <div class="card__body">
+    <p class="card__meta">{d.category} · <time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></p>
+    <h3 class="card__title"><a href={withBase(`/media/${item.id}/`)}>{d.title}</a></h3>
+    {d.description && <p class="card__text">{d.description.slice(0, 170)}{d.description.length > 170 ? '…' : ''}</p>}
+    {d.team && <p class="card__byline">{d.team}</p>}
+  </div>
+</article>

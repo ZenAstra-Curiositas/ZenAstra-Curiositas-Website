@@ -1,0 +1,10 @@
+---
+import { getInstitution } from '../lib/institution.ts';
+interface Props { class?: string; dark?: boolean }
+const { class: cls = '', dark = false } = Astro.props;
+const { establishment } = await getInstitution();
+---
+<p class:list={['chip', dark ? 'glass-dark' : 'glass', 'glass--pill', cls]}>
+  <span class="chip__dot" aria-hidden="true"></span>
+  <span>{establishment.label}</span>
+</p>

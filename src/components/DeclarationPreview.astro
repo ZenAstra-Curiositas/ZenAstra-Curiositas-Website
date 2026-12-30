@@ -1,0 +1,28 @@
+---
+import Seal from './Seal.astro';
+import Button from './Button.astro';
+import Laurel from './Laurel.astro';
+import { site, declaration } from '../lib/data.ts';
+import { getDocuments } from '../lib/content.ts';
+import { md } from '../lib/markdown.ts';
+interface Props { buttonLabel?: string; buttonUrl?: string }
+const { buttonLabel = 'Read the Declaration', buttonUrl = '/declaration/' } = Astro.props;
+const first = declaration.preamble.split(/\n\s*\n/)[0];
+const docs = await getDocuments();
+const pdf = docs.find((d) => d.id === declaration.documentSlug);
+---
+<figure class="paper reveal">
+  <div class="paper__frame">
+    <Seal size={72} alt="" class="paper__seal" />
+    <p class="paper__kicker">Founding document</p>
+    <h3 class="paper__title">The Founding Declaration of {site.name}</h3>
+    <Laurel />
+    <p class="paper__label">The Preamble</p>
+    <blockquote class="paper__excerpt" set:html={md(first).replace(/^<p>|<\/p>\s*$/g, '')}></blockquote>
+    <p class="paper__date">{declaration.dateLine}</p>
+  </div>
+  <figcaption class="paper__actions">
+    <Button href={buttonUrl} variant="primary">{buttonLabel}</Button>
+    {pdf?.data.file && <Button href={pdf.data.file} variant="glass" download>Download original PDF</Button>}
+  </figcaption>
+</figure>

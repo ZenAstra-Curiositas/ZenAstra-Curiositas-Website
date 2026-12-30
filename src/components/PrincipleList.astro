@@ -1,0 +1,15 @@
+---
+import { principles } from '../lib/data.ts';
+---
+<ol class="principles" aria-label="The seven founding principles">
+  {principles.items.map((p, i) => (
+    <li class="principle reveal" style={`--i:${i % 3}`}>
+      <span class="principle__no" aria-hidden="true">{p.numeral}</span>
+      <div>
+        <h3 class="principle__title">{p.title}</h3>
+        <p class="principle__summary">{p.summary}</p>
+        <p class="principle__text">{p.description}</p>
+      </div>
+    </li>
+  ))}
+</ol>

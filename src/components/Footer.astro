@@ -1,0 +1,54 @@
+---
+import Seal from './Seal.astro';
+import { site, footer, social, contact } from '../lib/data.ts';
+import { getInstitution } from '../lib/institution.ts';
+import { withBase } from '../lib/url.ts';
+
+const inst = await getInstitution();
+const year = new Date().getUTCFullYear();
+const email = contact.enquiries.find((e) => e.email)?.email;
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="seal-plate"><Seal size={96} alt={`${site.name} seal`} /></div>
+        <p class="footer-name">{site.name}</p>
+        <p class="footer-descriptor">{site.descriptor}</p>
+        <p class="footer-tagline">{inst.tagline}</p>
+        {email && <p class="footer-contact"><a href={`mailto:${email}`}>{email}</a></p>}
+      </div>
+
+      <nav class="footer-cols" aria-label="Footer">
+        {footer.columns.map((col) => (
+          <div>
+            <h2 class="footer-heading">{col.title}</h2>
+            <ul>
+              {col.links.map((l) => (<li><a href={withBase(l.url)}>{l.label}</a></li>))}
+            </ul>
+          </div>
+        ))}
+        {social.links.length > 0 && (
+          <div>
+            <h2 class="footer-heading">Follow</h2>
+            <ul>
+              {social.links.map((l) => (<li><a href={l.url} rel="noopener noreferrer" target="_blank">{l.label}</a></li>))}
+            </ul>
+          </div>
+        )}
+      </nav>
+    </div>
+
+    <div class="footer-rule" aria-hidden="true"></div>
+
+    <div class="footer-legal">
+      <p>{site.legalNotice}</p>
+      <p>{site.affiliationNotice}</p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {site.name}. {inst.establishment.label}.</p>
+      <p><a href={withBase('/privacy/')}>Privacy</a></p>
+    </div>
+  </div>
+</footer>
