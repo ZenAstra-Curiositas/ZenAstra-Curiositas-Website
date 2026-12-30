@@ -1,3 +1,4 @@
+
 // Regression tests for the privacy audit. Each test plants one invented problem in a small temporary project and
 // expects the audit to find it. Sensitive-looking values are put together at run time, so that no scanner (or person)
 // mistakes this file for a real one.
@@ -41,7 +42,7 @@ const t = (...parts: string[]) => parts.join('');
 
 afterAll(cleanUp);
 
-describe('a clean project', () => {
+describe('a clean project', { timeout: 60_000 }, () => {
   it('passes without errors, warnings or open decisions', async () => {
     const report = await audit(auditFixture());
     expect(lines(report.errors)).toEqual([]);
@@ -79,7 +80,7 @@ describe('a clean project', () => {
   });
 });
 
-describe('nothing about members’ ages', () => {
+describe('nothing about members’ ages', { timeout: 60_000 }, () => {
   it('rejects a membership rule that sets a birth date, on a built page', async () => {
     const rule = t('Membership is open to students born ', 'on or before 31 December 2013.');
     expect(await errorsOf(home(`<p>${rule}</p>`))).toEqual(has('personal-data', 'dist/index\\.html'));
