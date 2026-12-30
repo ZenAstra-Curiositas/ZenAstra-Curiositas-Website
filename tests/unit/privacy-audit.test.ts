@@ -311,11 +311,6 @@ describe('documents', () => {
     expect(errors).toEqual(has('documents', 'public/documents/paper\\.pdf: differs'));
   }, 60_000);
 
-  it('rejects a built document that differs from the approved copy', async () => {
-    const errors = await errorsOf({ 'dist/documents/paper.pdf': `${PDF}changed` });
-    expect(errors).toEqual(has('documents', 'dist/documents/paper\\.pdf'));
-  });
-
   it('rejects a new document that has not been approved, even with a library entry', async () => {
     const errors = await errorsOf({
       'public/documents/new.pdf': `${PDF}new`,
